@@ -93,7 +93,7 @@ live here:
 
 Either shape: tasks declare dependencies, compose in sequence, and take arguments; they are ordinary
 committed code, not configuration files the agent must reverse-engineer. (That rejection is about
-*task definitions* masquerading as config sprawl; the CLI's own five-key settings file — `config.md` —
+*task definitions* masquerading as config sprawl; the CLI's own six-key settings file — `config.md` —
 is the opposite kind: tiny, CLI-written, self-documenting through `viber config list`.)
 
 - The boundary with `tools/`: scripts **are run** — they execute the project's operations and tasks,
@@ -139,9 +139,9 @@ Inside it the agent may do anything, no permission needed, because nothing there
 
 ### 3.7. `.viber/` — the knowledge umbrella
 
-Everything else the project knows: the registry, the memory files, the flow definitions (`.viber/flow/`), and
-every participating Skill's **ownerless** relocatable output — prototypes, plan notes, flows
-(`supervision.md`, `memory.md`). Domain-owned artifacts stay at their owning Skill's canonical path
+Everything else the project knows: the registry, the memory files, the flow definitions (`.viber/flow/`),
+hook definitions (`.viber/.data/hooks.json`), and every participating Skill's **ownerless** relocatable
+output — prototypes, plan notes, flows (`supervision.md`, `memory.md`). Domain-owned artifacts stay at their owning Skill's canonical path
 (a documentation Skill's specification tree, feature docs, and reference schemas); the ledger points to them rather than
 hoarding them (`supervision.md` 5.0). Committed: that is the transparency the user chose.
 
@@ -188,8 +188,9 @@ scratch/
   something inside deserves committing, it graduates to its canonical home first.
 - `tools/`, `scripts/`, `.viber/` are committed; only the environment and output folders inside them are
   ignored.
-- Do not add a blanket `.viber/` ignore: its memory, decisions, project census, and project settings are
-  durable knowledge, not regenerable runtime output. Follow any explicit existing project Git policy
+- Do not add a blanket `.viber/` ignore: its memory, decisions, project census, project settings, and
+  hook definitions are durable knowledge, not regenerable runtime output. Runtime hook suppression
+  state (`.viber/.data/hooks-state.json`) is ignored; `hooks.json` is committed. Follow any explicit existing project Git policy
   without silently changing it; the committed-knowledge default is not a new ignore-or-commit question.
 - A declared-private path missing from `.gitignore` is a defect: fix the ignore line in the same change
   (`agents-md` privacy-sync duty).

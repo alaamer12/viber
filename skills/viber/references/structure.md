@@ -135,9 +135,9 @@ Inside it the agent may do anything, no permission needed, because nothing there
 
 ### 3.7. `.viber/` — the knowledge umbrella
 
-Everything else the project knows: the registry, the memory files, the flow definitions (`.viber/flow/`), and
-every participating Skill's **ownerless** relocatable output — prototypes, plan notes, flows
-(`supervision.md`, `memory.md`). Domain-owned artifacts stay at their owning Skill's canonical path
+Everything else the project knows: the registry, the memory files, the flow definitions (`.viber/flow/`),
+hook definitions (`.viber/.data/hooks.json`), and every participating Skill's **ownerless** relocatable
+output — prototypes, plan notes, flows (`supervision.md`, `memory.md`). Domain-owned artifacts stay at their owning Skill's canonical path
 (a documentation Skill's specification tree, feature docs, and reference schemas); the ledger points to them rather than
 hoarding them (`supervision.md` 5.0). Committed: that is the transparency the user chose.
 
@@ -184,6 +184,8 @@ scratch/
   something inside deserves committing, it graduates to its canonical home first.
 - `tools/`, `scripts/`, `.viber/` are committed; only the environment and output folders inside them are
   ignored.
+- Hook definitions (`.viber/.data/hooks.json`) are committed project policy; runtime suppression state
+  (`.viber/.data/hooks-state.json`) is ignored.
 - A declared-private path missing from `.gitignore` is a defect: fix the ignore line in the same change
   (`agents-md` privacy-sync duty).
 

@@ -150,7 +150,8 @@ user, recommend the move (`../regime/supervision.md` 5.3).
 **Knowledge is committed by default.** Follow `../regime/structure.md` section 5: do not add a
 blanket `.viber/` ignore or ask an ignore-or-commit question. Keep the generated, environment, and
 declared-private path ignores; preserve any explicit existing project Git policy rather than silently
-replacing it. Memory and project decisions are durable knowledge, not regenerable runtime data.
+replacing it. Memory, project decisions, and hook definitions are durable knowledge; runtime hook state
+(`.viber/.data/hooks-state.json`) is ignored.
 
 ### 2.9 The Per-Project Census
 
@@ -162,7 +163,8 @@ viber init --skills-root "<installed-root>"
 
 Repeat `--skills-root` for additional installed roots. The default target is `.viber/.data/viber.json`;
 `-C "<census-file>"` selects a census **file**, never a project directory. The command refuses an existing
-census and does not edit other project files. On an agent `/vinit` refresh, reuse the existing census instead.
+census, creates an empty `hooks.json` beside the census, and does not edit other project
+files. On an agent `/vinit` refresh, reuse the existing census instead.
 Installed Skill paths resolve to absolute realpaths. Missing Skills retain a null path and a blocker,
 with a warning; a seed entry is not proof that its Skill is installed.
 
@@ -193,7 +195,8 @@ Skills' relocatable output is rerouted under `.viber`.
 - Use `viber next -f json` when choosing a next step. Perform the actual task with the fitting skill,
   not repeated Viber loading. Do not override an explicit user task just to follow a recommendation.
 - Record actual census-registered skill work with `viber use` / `viber outcome`, respecting telemetry
-  settings. Write census JSON and telemetry only through the CLI; run `viber lint` after census changes.
+  settings. Write census JSON and telemetry only through the CLI; run `viber lint` after census or
+  documentation changes. Lint also warns on non-`index.md` Markdown files under `docs/` with fewer than five lines.
 - If the CLI is unavailable or fails, report the failure and mark dependent state unverified. Never
   fabricate CLI results, hand-edit its data, or recreate an existing census to bypass the problem.
 - This project follows Viber. The registry of every registered Skill (Viber and <USERNAME>'s Deck) is at

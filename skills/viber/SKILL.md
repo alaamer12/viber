@@ -1,7 +1,7 @@
 ---
 name: viber
 version: 1.0.0
-description: 'The Viber regime — disciplined vibe-engineering. In a project declaring Viber, use the viber CLI for live census state, next-step reasoning, and recorded skill execution; reading this skill never substitutes for running the CLI. Start or resume with viber situation. Domain content stays with its owning skill and the ledger points to it (never copies); ownerless relocatable knowledge lands under .viber/, code and root-files stay untouched, questions / decisions / learned facts go to the Markdown memory ledger, and drafts stay revisable in [DR]. Recurring skills that were started but never ok-ed stay visible in a cross-step REVISIT pool; --note / viber note keep self-notes on the card; viber use records a batch; multi-project data resumes with --project <id> / viber now and re-binds a moved folder with viber project link. Sibling skills vinit, vcompact and vflow guide entry, compaction and task-scale flows; they are not shell commands. Not a replacement for the specialized skill that does the actual task.'
+description: 'The Viber regime — disciplined vibe-engineering. In a project declaring Viber, use the viber CLI for live census state, next-step reasoning, and recorded skill execution; reading this skill never substitutes for running the CLI. Start or resume with viber situation. Domain content stays with its owning skill and the ledger points to it (never copies); ownerless relocatable knowledge lands under .viber/, code and root-files stay untouched, questions / decisions / learned facts go to the Markdown memory ledger, and drafts stay revisable in [DR]. Recurring skills that were started but never ok-ed stay visible in a cross-step REVISIT pool; --note / viber note keep self-notes on the card; viber use records a batch; multi-project data resumes with --project <id> / viber now and re-binds a moved folder with viber project link. Sibling skills vinit, vcompact, vflow and vfresh guide entry, compaction, task-scale flows and documentation freshness; they are not shell commands. Not a replacement for the specialized skill that does the actual task.'
 when_to_use: Any work inside a project whose AGENTS.md declares Viber — routing outputs, capturing to the memory files, checking supervision/structure/lifecycle rules, or on /viber and "vibe-engineering with discipline" requests. Also when an agent is about to place a knowledge artifact anywhere and does not know why.
 argument-hint: "[the work under viber, or status to read where the project stands]"
 ---
@@ -36,7 +36,8 @@ work**. Repeat on a new session, handoff, or context resume; do not trust a reme
 | Revisit deferred recurring work | `viber next`/`situation` list a **REVISIT** pool: `recurring` skills used but never `ok`, surfaced across steps until settled |
 | Work on / find another project | `viber now` shows the active one; `viber --project <id> <cmd>` resumes by id; `viber project link <id> --to <dir>` re-binds a moved folder |
 | Update census facts | The relevant `viber set`, `log`, `add-skill`, or `refresh` command; check `--help` and `viber fields` rather than inventing fields |
-| Verify census changes | `viber lint`; address or explicitly report findings before handing off |
+| Verify census and docs | `viber lint`; it warns on non-`index.md` Markdown files under `docs/` with fewer than five lines; address or explicitly report findings before handing off |
+| Review proactive advice | Read the inline `hooks` field in standard/full output; manage rules with `viber hooks list|add|remove|enable|disable|test` |
 
 - Execute commands through the shell and read their actual output. Never claim CLI-backed state without it.
 - `skill` inspects metadata; it does not invoke that skill. Do the requested work with the fitting
@@ -98,6 +99,7 @@ These are slash-invoked workflows, not shell subcommands. Use the CLI loop above
 | `/vinit` | enter Viber: registry, memory files, layout duties, the AGENTS.md declaration, start the flow |
 | `/vcompact` | make room without loss: archive finished history to `.viber/.compact/<id>/` |
 | `/vflow` | build task-scale mini-lifecycles under `.viber/flow/` |
+| `/vfresh` | audit every project document and refresh living docs, including `AGENTS.md` |
 
 ## Layout
 
@@ -121,9 +123,10 @@ viber/
 `--ignore` is repeatable: suppresses broken-link reports for known unauthored targets (path relative to
 docs root). Exit 0 = clean, 1 = orphans found, 2 = usage error.
 
-**Hook integration:** copy the script into the project's `.agents/scripts/` (or reference it from the
-skill path), then register a `PostToolUse` hook on `Write|Edit` in `.agents/hooks.json`. The hook command
-carries the project-specific docs root and `--ignore` flags — the script itself holds no project identity.
+**Optional harness integration:** copy the script into the project's harness-owned scripts folder (or
+reference it from the skill path), then register the harness's own `PostToolUse` hook for `Write|Edit`.
+The hook command carries the project-specific docs root and `--ignore` flags. This is separate from
+`viber hooks`, which evaluates project rules during reads and never registers host hooks.
 
 ## What this skill is not
 

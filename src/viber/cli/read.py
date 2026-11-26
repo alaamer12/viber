@@ -46,6 +46,15 @@ def _fail(msg: str, g: Globals | None = None) -> int:
     return 1
 
 
+def _emit_read(
+    g: Globals, data: Any, command: str, payload: dict[str, Any], selection: list[str]
+) -> None:
+    hook_payload = g.hook_payload(command, data, selection)
+    if hook_payload is not None:
+        payload = {**payload, "hooks": hook_payload}
+    emit(command, payload, selection, g.target())
+
+
 @command
 def skill_cmd(
     name: str,
@@ -119,7 +128,7 @@ def skill_cmd(
     if content:
         # the flag contract: --content means "paths only", not "add the tree"
         sel = ["skill", "content"]
-    emit("skill", payload, sel, g.target())
+    _emit_read(g, data, "skill", payload, sel)
     return 0
 
 
@@ -175,7 +184,7 @@ def step_cmd(
         "roster": roster_dicts if roster else [],
     }
     sel = g.selection_with("step", {"needs": needs, "possible_skills": pool})
-    emit("step", payload, sel, g.target())
+    _emit_read(g, data, "step", payload, sel)
     return 0
 
 
@@ -210,7 +219,7 @@ def next_cmd(
     sel = g.selection_with(
         "next", {"reasons": reasons, "suggestion": suggestion, "long_hints": long_hints}
     )
-    emit("next", payload, sel, g.target())
+    _emit_read(g, data, "next", payload, sel)
     return 0
 
 
@@ -239,7 +248,7 @@ def deck_cmd(
         return _fail(f"deck '{name}' not found")
     payload = resolution.deck_payload(data, name)
     sel = g.selection_with("deck", {"skills": skills})
-    emit("deck", payload, sel, g.target())
+    _emit_read(g, data, "deck", payload, sel)
     return 0
 
 
@@ -261,7 +270,9 @@ def status_cmd(
         census, fmt, out, force, profile, include, exclude,
         no_rich=no_rich, project=project, banner=banner,
     )  # fmt: skip
-    emit("status", resolution.status_payload(g.load()), g.selection_with("status"), g.target())
+    data = g.load()
+    sel = g.selection_with("status")
+    _emit_read(g, data, "status", resolution.status_payload(data), sel)
     return 0
 
 
@@ -286,8 +297,10 @@ def list_cmd(
         census, fmt, out, force, profile, include, exclude,
         no_rich=no_rich, project=project, banner=banner,
     )  # fmt: skip
-    payload = resolution.list_payload(g.load(), by=by, flt=flt or None, brief=brief)
-    emit("list", payload, g.selection_with("list"), g.target())
+    data = g.load()
+    payload = resolution.list_payload(data, by=by, flt=flt or None, brief=brief)
+    sel = g.selection_with("list")
+    _emit_read(g, data, "list", payload, sel)
     return 0
 
 
@@ -315,19 +328,19 @@ def stats_cmd(
     if name and census_ops.entry_of(data, name) is None:
         return _fail(f"skill '{name}' not in census")
     db = g.db()
+    sel = g.selection_with("stats")
     if not db.exists():
-        emit(
-            "stats",
+        _emit_read(
+            g, data, "stats",
             {"present": False, "skill": name, "rows": {}},
-            g.selection_with("stats"),
-            g.target(),
+            sel,
         )
         return 0
     if name:
         payload = {"present": True, "skill": name, "rows": db.skill_stats(name)}
     else:
         payload = {"present": True, "rows": db.all_stats(since or None)}
-    emit("stats", payload, g.selection_with("stats"), g.target())
+    _emit_read(g, data, "stats", payload, sel)
     return 0
 
 
@@ -350,15 +363,14 @@ def patterns_cmd(
         census, fmt, out, force, profile, include, exclude,
         no_rich=no_rich, project=project, banner=banner,
     )  # fmt: skip
-    assert g.load() is not None  # census presence validated for the uniform contract
+    data = g.load()
+    sel = g.selection_with("patterns")
     db = g.db()
     if not db.exists():
-        emit("patterns", {"present": False, "top": top, "rows": []},
-             g.selection_with("patterns"), g.target())
+        _emit_read(g, data, "patterns", {"present": False, "top": top, "rows": []}, sel)
         return 0
     rows = [{"sequence": s, "count": c} for s, c in db.pairs(top)]
-    emit("patterns", {"present": True, "top": top, "rows": rows}, g.selection_with("patterns"),
-         g.target())
+    _emit_read(g, data, "patterns", {"present": True, "top": top, "rows": rows}, sel)
     return 0
 
 
@@ -419,7 +431,8 @@ def situation_cmd(
             if f.question is not None
         ],
     }
-    emit("situation", payload, g.selection_with("situation"), g.target())
+    sel = g.selection_with("situation")
+    _emit_read(g, data, "situation", payload, sel)
     return 0
 
 
@@ -465,13 +478,14 @@ def fields_cmd(
         census, fmt, out, force, profile, include, exclude,
         no_rich=no_rich, project=project, banner=banner,
     )  # fmt: skip
+    sel = g.selection_with("fields")
     counts: dict[str, int] = {}
     for d in FIELD_INDEX.values():
         grp = _group_of(d.path)
         counts[grp] = counts.get(grp, 0) + 1
     group_rows = [{"group": k, "fields": v} for k, v in counts.items()]
     if path == "groups":
-        emit("fields", {"groups": group_rows}, g.selection_with("fields"), g.target())
+        _emit_read(g, None, "fields", {"groups": group_rows}, sel)
         return 0
     if path:
         doc = FIELD_INDEX.get(path)
@@ -479,7 +493,7 @@ def fields_cmd(
             return _fail(
                 f"no field '{path}' in the catalog — `viber fields groups` lists the groups", g
             )
-        emit("fields", {"detail": _field_detail(doc)}, g.selection_with("fields"), g.target())
+        _emit_read(g, None, "fields", {"detail": _field_detail(doc)}, sel)
         return 0
     groups = sorted({_group_of(d.path) for d in FIELD_INDEX.values()})
     if group and group not in groups:
@@ -508,7 +522,7 @@ def fields_cmd(
     }
     if group or name:
         payload["filter"] = {"group": group or "", "name": name or ""}
-    emit("fields", payload, g.selection_with("fields"), g.target())
+    _emit_read(g, None, "fields", payload, sel)
     return 0
 
 
@@ -553,7 +567,8 @@ def now_cmd(
         census, fmt, out, force, profile, include, exclude,
         no_rich=no_rich, project=project or project_id, banner=banner,
     )  # fmt: skip
-    emit("project", build_status(g, details), g.selection_with("project"), g.target())
+    sel = g.selection_with("project")
+    _emit_read(g, None, "project", build_status(g, details), sel)
     return 0
 
 

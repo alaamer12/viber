@@ -10,6 +10,7 @@ from conftest import MINI
 from typer.testing import CliRunner
 
 from viber.app import build_app
+from viber.core.lint import check_scaffold_docs
 
 runner = CliRunner()
 
@@ -120,3 +121,60 @@ def test_lint_exit_codes(tmp_path: Path, app: Any) -> None:
     assert r.exit_code == 1
     only = runner.invoke(app, ["lint", "--only", "error", "-f", "json", "-C", str(p)])
     assert all(f["severity"] == "error" for f in json.loads(only.output)["findings"])
+
+
+def test_scaffold_docs_warn_below_five_lines(tmp_path: Path) -> None:
+    census = tmp_path / ".viber" / ".data" / "viber.json"
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "empty.md").write_text("", encoding="utf-8")
+    (docs / "four.md").write_text("one\ntwo\nthree\nfour\n", encoding="utf-8")
+    (docs / "five.md").write_text("one\ntwo\nthree\nfour\nfive\n", encoding="utf-8")
+
+    findings = check_scaffold_docs(census)
+
+    assert [(f.check, f.subject) for f in findings] == [
+        ("scaffold-doc", "docs/empty.md"),
+        ("scaffold-doc", "docs/four.md"),
+    ]
+    assert "only 0 lines" in findings[0].detail
+    assert "only 4 lines" in findings[1].detail
+
+
+def test_scaffold_docs_scan_nested_markdown_and_ignore_indexes(tmp_path: Path) -> None:
+    census = tmp_path / "viber.json"
+    docs = tmp_path / "docs"
+    nested = docs / "regime"
+    nested.mkdir(parents=True)
+    (docs / "index.md").write_text("# Docs\n", encoding="utf-8")
+    (nested / "index.md").write_text("# Regime\n", encoding="utf-8")
+    (nested / "draft.md").write_text("# Draft\n", encoding="utf-8")
+    (nested / "notes.txt").write_text("not markdown\n", encoding="utf-8")
+
+    findings = check_scaffold_docs(census)
+
+    assert [(f.check, f.subject) for f in findings] == [
+        ("scaffold-doc", "docs/regime/draft.md")
+    ]
+
+
+def test_scaffold_docs_missing_tree_is_clean(tmp_path: Path) -> None:
+    assert check_scaffold_docs(tmp_path / "viber.json") == []
+
+
+def test_lint_reports_scaffold_docs_as_warning(tmp_path: Path, app: Any) -> None:
+    p = make_census(tmp_path, lambda d: None)
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "draft.md").write_text("# Draft\n", encoding="utf-8")
+
+    result = runner.invoke(app, ["lint", "-f", "json", "-C", str(p)])
+    findings = json.loads(result.output)["findings"]
+
+    assert result.exit_code == 0
+    assert any(
+        f["check"] == "scaffold-doc"
+        and f["severity"] == "warning"
+        and f["subject"] == "docs/draft.md"
+        for f in findings
+    )

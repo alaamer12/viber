@@ -739,7 +739,9 @@ record.
 
 It is not a separate lifecycle phase and does not need to run at a fixed point.
 
-## 7.7. vcompact
+## 7.7. Shared maintenance commands
+
+### vcompact
 
 **Role:** Making room without loss. A Viber **command** — a real Skill carrying the `v` prefix (section 7.8) — callable in any phase.
 
@@ -752,10 +754,18 @@ and ambiguous targets are asked with a recommendation.
 It is specified in `../commands/compact.md`, and like the other shared capabilities it can be invoked during any
 phase — accumulation is phase-blind.
 
+### vfresh
+
+**Role:** Documentation freshness across every project-owned document. A Viber **command** callable in any phase.
+
+`vfresh` audits every project-owned document against current code, config, tests, and explicit decisions. It
+refreshes living docs directly, including `AGENTS.md`, and reports historical, generated, vendored, or unresolved
+files without rewriting them. It is specified in `../commands/fresh.md` and is phase-blind.
+
 ## 7.8. Viber Commands — the `v` prefix
 
 Viber's own utility Skills are **commands**: each is a real Skill (not a shell alias or script), but every
-name carries the `v` prefix — `vinit`, `vcompact`, `vflow`, and whatever Viber grows next. They produce no
+name carries the `v` prefix — `vinit`, `vcompact`, `vflow`, `vfresh`, and whatever Viber grows next. They produce no
 phase output of their own; they serve Viber itself and the project's state across the phases — starting
 and refreshing the setup, keeping the workspace lean, and whatever maintenance the need earns later.
 
@@ -764,6 +774,8 @@ and refreshing the setup, keeping the workspace lean, and whatever maintenance t
 - `vcompact` — compaction with no losses (`../commands/compact.md`).
 - `vflow` — builds flows: task-scale lifecycles under `.viber/flow/`, mini-Vibers for recurring work
   (`../commands/flow.md`).
+- `vfresh` — audits every project-owned document and refreshes living docs, including `AGENTS.md`
+  (`../commands/fresh.md`).
 - A new command registers itself here (section 7 listing + the Skills inventory), gets its own spec file
   beside the others, and declares `viber: part` in its `SKILL.md` frontmatter.
 
@@ -853,7 +865,7 @@ However, this does not mean the project can never move backward.
 
 The lifecycle supports iteration and revision. If implementation reveals a missing requirement, the workflow can return to Vision. If a technical decision needs to change, it can return to Project Foundation.
 
-Shared Skills such as `grill-me`, `close-topics`, `adapt`, `thaw` and `vcompact` can be invoked at any point. Deck Skills can be pulled in at any point when the project or task needs them.
+Shared Skills such as `grill-me`, `close-topics`, `adapt`, `thaw`, `vcompact` and `vfresh` can be invoked at any point. Deck Skills can be pulled in at any point when the project or task needs them.
 
 ## 9.1. Mermaid Flowchart
 
@@ -912,6 +924,7 @@ The following table summarizes the current Skills and lifecycle tasks, not an in
 | thaw | Shared | Intermediate |
 | vcompact | Viber Command | Any phase |
 | vflow | Viber Command | Any phase |
+| vfresh | Viber Command | Any phase |
 | vinit | Viber Command | Entry · refresh |
 | mistakes | Shared | Optional |
 

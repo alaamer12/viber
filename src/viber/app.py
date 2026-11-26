@@ -36,7 +36,7 @@ def build_app() -> typer.Typer:
         add_completion=False,
         no_args_is_help=True,
         help=f"Viber census CLI v{__version__} — the agent's read/write interface "
-        "to .viber/.data/viber.json + telemetry.db",
+        "to .viber/.data/viber.json + telemetry.db + proactive hooks",
     )
     settings, paths = _boot()
     warnings = registry.register(

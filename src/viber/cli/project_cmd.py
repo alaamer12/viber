@@ -36,6 +36,15 @@ def _ack(g: Globals, message: str) -> None:
     emit("ack", {"message": message}, [], g.target())
 
 
+def _emit_read(
+    g: Globals, command: str, payload: dict[str, object], selection: list[str]
+) -> None:
+    hook_payload = g.hook_payload(command, None, selection)
+    if hook_payload is not None:
+        payload = {**payload, "hooks": hook_payload}
+    emit(command, payload, selection, g.target())
+
+
 def _census_for(dir: Path) -> Path:
     return dir / _DATA_REL
 
@@ -157,11 +166,11 @@ def list_cmd(
             }
         )
     rows.sort(key=lambda r: r["id"])
-    emit(
+    _emit_read(
+        g,
         "project",
         {"kind": "list", "rows": rows, "count": len(rows)},
         g.selection_with("project"),
-        g.target(),
     )
     return 0
 
@@ -229,7 +238,7 @@ def status_cmd(
         census, fmt, out, force, profile, include, exclude,
         no_rich=no_rich, project=project or project_id,
     )  # fmt: skip
-    emit("project", build_status(g, details), g.selection_with("project"), g.target())
+    _emit_read(g, "project", build_status(g, details), g.selection_with("project"))
     return 0
 
 

@@ -59,7 +59,7 @@ viber use idea-md reveal steering   # bulk: record several previously-done skill
 viber use agents-md --note "skeleton only"   # invoke and attach a self-note in one call
 viber outcome steering ok  # close it — optional free-text note as a third argument
 viber note --on agents-md "add REACH fence after Foundation"   # a note without running the skill
-viber lint                 # census audit; exit 1 with findings, conflicts surface as ASK USER decisions
+viber lint                 # census + scaffold-doc audit; exit 1 with errors or open decisions
 viber lint --remote        # + compare deck clones against their configured GitHub upstreams (network)
 viber now                  # which project you are on, its location and step
 ```
@@ -67,6 +67,15 @@ viber now                  # which project you are on, its location and step
 The golden pattern for an agent session: `situation` to orient, act, `use` +
 `outcome` to keep the ledger honest, `lint` before declaring done.
 
+`/vfresh` is the sibling skill for whole-project documentation freshness: it audits every
+project-owned document, refreshes living docs including `AGENTS.md`, and reports historical or
+generated files without rewriting them. Its design spec is `docs/commands/fresh.md`.
+
+Hooks are proactive advice inside normal reads. `viber init` creates an empty
+`.viber/.data/hooks.json`; add a rule with `viber hooks add`, inspect it with `viber hooks list`,
+and evaluate without persistence using `viber hooks test`. Standard/full reads from `situation`,
+`status`, `next`, and the other read commands include matching suggestions. Hooks never execute a
+skill or change the command exit code. Full contract: `docs/commands/hooks.md`.
 When a `recurring` skill (e.g. `agents-md`) has been started but never marked `ok`, `next` and
 `situation` keep it visible in a **REVISIT** pool even after the project advances past its step —
 the reminder that unfinished recurring work was otherwise forgotten. Recording `outcome … ok` clears

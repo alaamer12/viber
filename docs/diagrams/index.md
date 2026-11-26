@@ -12,6 +12,7 @@ render existence only.
 | `supervision-flow.mmd` | `../regime/supervision.md` |
 | `compact-flow.mmd` | `../commands/compact.md` |
 | `flow-flow.mmd` | `../commands/flow.md` |
+| `fresh-flow.mmd` | `../commands/fresh.md` |
 | `router-fit.mmd` | `../regime/router.md` (section 13) |
 | `vinit-fresh.mmd` | the imagined `/viber init` run on a fresh project — peer page `vinit-fresh.html` renders it with Pele |
 

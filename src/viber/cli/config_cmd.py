@@ -27,6 +27,7 @@ from viber.cli.deps import (
 from viber.core.settings import DEFAULTS, Flags, parse_bool, resolve
 from viber.data import config_store
 from viber.models.domain import ConfigKey, FormatKind, Profile
+from viber.output.emit import emit
 
 _USER_HELP = "Write the user layer instead of the project layer"
 _PATH_HELP = "Write this specific config file instead"
@@ -91,7 +92,7 @@ def list_cmd(
         }
         for k in ConfigKey
     ]
-    emit_rows(g, {"keys": rows})
+    _emit_read(g, {"keys": rows})
     return 0
 
 
@@ -116,7 +117,7 @@ def get_cmd(
         "source": st.sources[key.value].value,
         "default": _display(DEFAULTS[key.value]),
     }
-    emit_rows(g, payload)
+    _emit_read(g, payload)
     return 0
 
 
@@ -198,13 +199,19 @@ def path_cmd(
         "user": mark(paths.user),
         "plugin_dirs": [str(paths.project_plugins), str(paths.user_plugins)],
     }
-    emit_rows(g, payload)
+    _emit_read(g, payload)
     return 0
 
 
-def emit_rows(g: Globals, payload: dict[str, Any], ack: bool = False) -> None:
-    from viber.output.emit import emit
+def _emit_read(g: Globals, payload: dict[str, Any]) -> None:
+    selection = g.selection_with("config")
+    hook_payload = g.hook_payload("config", None, selection)
+    if hook_payload is not None:
+        payload = {**payload, "hooks": hook_payload}
+    emit("config", payload, selection, g.target())
 
+
+def emit_rows(g: Globals, payload: dict[str, Any], ack: bool = False) -> None:
     emit("ack" if ack else "config", payload, [] if ack else g.selection_with("config"), g.target())
 
 

@@ -10,6 +10,8 @@ from conftest import SEED_PATH
 from typer.testing import CliRunner
 
 from viber.app import build_app
+from viber.data.frontmatter import parse_frontmatter
+from viber.data.skill_registry import scan_skills
 from viber.data.store import dump_census, load_census
 
 pytestmark = pytest.mark.skipif(not SEED_PATH.is_file(), reason="seed not present")
@@ -37,9 +39,38 @@ def test_seed_text_byte_identity(seed_text: str) -> None:
 
 def test_seed_counts() -> None:
     census = load_census(SEED_PATH)
-    assert len(census.skills) == 42
+    assert len(census.skills) == 43
     assert len(census.lifecycle) == 5
     assert set(census.decks) == {"author", "opensource", "project"}
+
+
+def test_vfresh_is_registered_and_shipped() -> None:
+    census = load_census(SEED_PATH)
+    entry = census.skills["vfresh"]
+    assert entry.owned is True
+    assert entry.path == "skills/vfresh"
+    assert {name for name, skill in census.skills.items() if skill.owned} == {
+        "viber", "vinit", "vcompact", "vflow", "vfresh", "adapt"
+    }
+    assert "vfresh" in census.decks["author"].skills
+    shared = next(step for step in census.lifecycle if step.step == "Shared")
+    assert "vfresh" in shared.commands
+
+    discovered = {skill.name: skill for skill in scan_skills([SEED_PATH.parent / "skills"])}
+    assert discovered["vfresh"].viber == "part"
+    assert discovered["vfresh"].version == entry.version
+
+    skill_dir = SEED_PATH.parent / entry.path
+    metadata = parse_frontmatter(skill_dir / "SKILL.md")
+    assert metadata["name"] == "vfresh"
+    assert metadata["version"] == entry.version
+    assert metadata["viber"] == "part"
+    assert len(metadata["description"]) <= 1024
+    assert len((skill_dir / "SKILL.md").read_text(encoding="utf-8").splitlines()) < 500
+    assert (skill_dir / "references/fresh.md").is_file()
+    assert (skill_dir / "assets/diagrams/fresh-flow.mmd").read_bytes() == (
+        SEED_PATH.parent / "docs/diagrams/fresh-flow.mmd"
+    ).read_bytes()
 
 
 def _new_json(args: list[str]) -> Any:

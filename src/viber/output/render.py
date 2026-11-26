@@ -430,6 +430,63 @@ def render_project(p: dict[str, Any], sel: list[str]) -> str:
     return "\n".join(lines)
 
 
+def render_hooks_command(payload: dict[str, Any], sel: list[str]) -> str:
+    lines: list[str] = []
+    if _selected(sel, "path") and payload.get("path"):
+        lines.append(f"hooks: {payload['path']}")
+    if _selected(sel, "settings") and "settings" in payload:
+        lines.append(f"max suggestions: {payload['settings'].get('max', 3)}")
+    if _selected(sel, "rules"):
+        for rule in payload.get("rules", []):
+            condition = rule["when"]["git"]["changed_files"]
+            status = "enabled" if rule.get("enabled", True) else "disabled"
+            lines.append(
+                f"- {rule['id']} [{status}] priority {rule.get('priority', 100)}: "
+                f"/{rule['suggest']['skill']} when changed files >= {condition.get('min', 30)}"
+            )
+            lines.append(
+                f"  include: {', '.join(condition.get('include', [])) or '(all)'}; "
+                f"exclude: {', '.join(condition.get('exclude', [])) or '(none)'}"
+            )
+            lines.append(f"  reason: {rule['suggest']['reason']}")
+    if "tested" in payload:
+        lines.append(f"tested: {payload['tested']}")
+        advisory = render_hooks({"hooks": payload}, [*sel, "hooks"])
+        if advisory:
+            lines.extend(["", advisory])
+    elif payload.get("warnings"):
+        lines.extend(["", *[f"warning: {warning}" for warning in payload["warnings"]]])
+    return "\n".join(lines) or "(no hook rules)"
+
+
+def render_hooks(payload: dict[str, Any], sel: list[str]) -> str:
+    if not _selected(sel, "hooks"):
+        return ""
+    hooks = payload.get("hooks")
+    if not isinstance(hooks, dict):
+        return ""
+    lines: list[str] = []
+    suggestions = hooks.get("suggestions") or []
+    if suggestions:
+        lines.append("HOOK SUGGESTIONS")
+        for suggestion in suggestions:
+            lines.append(f"- /{suggestion['skill']}: {suggestion['reason']}")
+            for evidence in suggestion.get("evidence", []):
+                paths = ", ".join(evidence.get("paths", []))
+                suffix = " …" if evidence.get("truncated") else ""
+                lines.append(
+                    f"  {evidence['rule_id']}: {evidence['changed_files']} changed files "
+                    f"(threshold {evidence['threshold']}) — {paths}{suffix}"
+                )
+    warnings = hooks.get("warnings") or []
+    if warnings:
+        if lines:
+            lines.append("")
+        lines.append("HOOK WARNINGS")
+        lines.extend(f"- {warning}" for warning in warnings)
+    return "\n".join(lines)
+
+
 RENDERERS: Final[dict[str, Renderer]] = {
     "init": render_init,
     "registry": render_registry,
@@ -446,6 +503,7 @@ RENDERERS: Final[dict[str, Renderer]] = {
     "config": render_config,
     "fields": render_fields,
     "project": render_project,
+    "hooks": render_hooks_command,
     "ack": render_ack,
     "ack-show": render_write_ack,
     "drift": render_drift,
@@ -454,7 +512,9 @@ RENDERERS: Final[dict[str, Renderer]] = {
 
 def render_text(command: str, payload: dict[str, Any], selection: list[str]) -> str:
     renderer = RENDERERS[command]
-    return renderer(payload, selection)
+    text = renderer(payload, selection)
+    hooks = render_hooks(payload, selection)
+    return f"{text}\n\n{hooks}" if hooks else text
 
 
 def registry_order(command: str) -> list[str]:

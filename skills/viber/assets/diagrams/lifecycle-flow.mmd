@@ -105,6 +105,7 @@ flowchart TD
         VI(["vinit"])
         VC(["vcompact"])
         VF(["vflow"])
+        VFR(["vfresh"])
     end
 
     VI -. "entry · refresh" .-> S1
@@ -113,6 +114,10 @@ flowchart TD
     VC -.-> S3
     VC -.-> S4
     VF -. "defines flows" .-> S4
+    VFR -. "any phase" .-> S1
+    VFR -.-> S2
+    VFR -.-> S3
+    VFR -.-> S4
 
     subgraph DECKS["SKILL DECKS"]
         OSD["Opensource Deck<br/>unregistered"]
@@ -150,7 +155,7 @@ flowchart TD
     class GR,CT,AD,TW shared
     class START,M1,M2,M3,END milestone
     class OSD,AMD deck
-    class VI,VC,VF command
+    class VI,VC,VF,VFR command
     class LL,L3 legend
     class L1 mandatory
     class L2 optional

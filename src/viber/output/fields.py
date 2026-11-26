@@ -32,6 +32,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("content", "content", _STD_FULL),
         _f("history", "history", frozenset({Profile.FULL})),
         _f("notes", "history", frozenset({Profile.FULL})),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "step": (
         _f("step", "identity", _ALL),
@@ -41,6 +42,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("possible_skills", "pool", _STD_FULL),
         _f("commands", "roster", _STD_FULL),
         _f("roster", "roster", _ALL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "next": (
         _f("step", "identity", _STD_FULL),
@@ -53,6 +55,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("needs", "decision", _STD_FULL),
         _f("commands", "decision", frozenset({Profile.FULL})),
         _f("long_hints", "detail", frozenset({Profile.FULL})),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "deck": (
         _f("deck", "identity", _ALL),
@@ -64,6 +67,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("skills_count", "roster", _ALL),
         _f("skills", "roster", _STD_FULL),
         _f("decks", "roster", _ALL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "status": (
         _f("phase", "core", _ALL),
@@ -71,6 +75,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("total", "counts", _STD_FULL),
         _f("blocked", "counts", _STD_FULL),
         _f("unclassified", "counts", _STD_FULL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "situation": (
         _f("phase", "core", _ALL),
@@ -85,6 +90,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("needs", "decision", _STD_FULL),
         _f("open", "decision", _STD_FULL),
         _f("revisit", "decision", _STD_FULL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "list": (
         _f("count", "core", _ALL),
@@ -92,16 +98,19 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("brief", "rows", _ALL),
         _f("by", "rows", _STD_FULL),
         _f("filter", "rows", _STD_FULL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "stats": (
         _f("present", "core", _ALL),
         _f("skill", "core", _STD_FULL),
         _f("rows", "rows", _ALL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "patterns": (
         _f("present", "core", _ALL),
         _f("top", "core", _STD_FULL),
         _f("rows", "rows", _ALL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "init": (
         _f("census", "core", _ALL),
@@ -127,6 +136,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("project", "source", _ALL),
         _f("user", "source", _ALL),
         _f("plugin_dirs", "source", _STD_FULL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "fields": (
         _f("fields", "rows", _ALL),
@@ -135,6 +145,7 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("count", "core", frozenset({Profile.FULL})),
         _f("total", "core", frozenset({Profile.FULL})),
         _f("groups", "rows", _ALL),
+        _f("hooks", "advisory", _STD_FULL),
     ),
     "project": (
         _f("kind", "core", _ALL),
@@ -155,6 +166,15 @@ REGISTRY: Final[dict[str, tuple[FieldSpec, ...]]] = {
         _f("recurring_pending", "counts", _STD_FULL),
         _f("decks", "counts", _STD_FULL),
         _f("last_action", "context", _STD_FULL),
+        _f("hooks", "advisory", _STD_FULL),
+    ),
+    "hooks": (
+        _f("path", "source", _STD_FULL),
+        _f("settings", "rules", _STD_FULL),
+        _f("rules", "rules", _ALL),
+        _f("tested", "core", _ALL),
+        _f("suggestions", "advisory", _ALL),
+        _f("warnings", "advisory", _ALL),
     ),
 }
 

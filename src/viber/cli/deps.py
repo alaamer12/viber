@@ -12,6 +12,7 @@ from typing import Annotated, Any
 
 import typer
 
+from viber.core import hooks as hooks_core
 from viber.core.projects import lookup_project, touch_used
 from viber.core.settings import Flags, resolve
 from viber.data import config_store
@@ -208,6 +209,20 @@ class Globals:
         for key in self.exclude:
             sel = [k for k in sel if k != key]
         return [k for k in registry_order(command) if k in sel]
+
+    def hook_payload(
+        self, command: str, data: Census | None, selection: list[str]
+    ) -> dict[str, Any] | None:
+        if command not in hooks_core.AUTO_HOOK_COMMANDS or "hooks" not in selection:
+            return None
+        if data is None:
+            if not self.census_path.is_file():
+                return None
+            try:
+                data = load_census(self.census_path)
+            except CensusError:
+                return None
+        return hooks_core.evaluate_hooks(data, self.census_path)
 
     def target(self) -> EmitTarget:
         # files are machine contracts: the plain display, whatever the terminal is

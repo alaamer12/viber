@@ -489,11 +489,74 @@ def _project(payload: dict[str, Any], sel: list[str]) -> list[Part]:
     parts.append(KVPart(pairs))
     if payload.get("stored_id_differs"):
         parts.append(TextPart(
-            f"note: committed project_id {payload['stored_id_differs']} != location id — the folder wins",
+            f"note: committed project_id {payload['stored_id_differs']} != location id — "
+            "the folder wins",
             "yellow",
         ))
     if not payload.get("present", True):
         parts.append(TextPart("(no census found at this location)", "yellow"))
+    return parts
+
+
+def _hook_data_parts(data: dict[str, Any]) -> list[Part]:
+    parts: list[Part] = []
+    suggestions = data.get("suggestions") or []
+    if suggestions:
+        parts.append(TextPart("HOOK SUGGESTIONS", "bold bright_yellow"))
+        for suggestion in suggestions:
+            parts.append(TextPart(f"• /{suggestion['skill']}: {suggestion['reason']}"))
+            for evidence in suggestion.get("evidence", []):
+                paths = ", ".join(evidence.get("paths", [])[:5])
+                suffix = " …" if evidence.get("truncated") else ""
+                parts.append(
+                    TextPart(
+                        f"  {evidence['rule_id']}: {evidence['changed_files']} changed files "
+                        f"(threshold {evidence['threshold']}) — {paths}{suffix}",
+                        "dim",
+                    )
+                )
+    warnings = data.get("warnings") or []
+    if warnings:
+        parts.append(TextPart("HOOK WARNINGS", "bold yellow"))
+        parts.extend(TextPart(f"• {warning}", "yellow") for warning in warnings)
+    return parts
+
+
+def _inline_hook_parts(payload: dict[str, Any], sel: list[str]) -> list[Part]:
+    if not _sel(sel, "hooks") or not isinstance(payload.get("hooks"), dict):
+        return []
+    return _hook_data_parts(payload["hooks"])
+
+
+def _hooks(payload: dict[str, Any], sel: list[str]) -> list[Part]:
+    parts: list[Part] = []
+    if _sel(sel, "path") and payload.get("path"):
+        parts.append(TextPart(f"hooks: {payload['path']}", "bold"))
+    if _sel(sel, "settings") and "settings" in payload:
+        parts.append(TextPart(f"max suggestions: {payload['settings'].get('max', 3)}", "dim"))
+    if _sel(sel, "rules"):
+        for rule in payload.get("rules", []):
+            condition = rule["when"]["git"]["changed_files"]
+            status = "enabled" if rule.get("enabled", True) else "disabled"
+            parts.append(
+                TextPart(
+                    f"• {rule['id']} [{status}] priority {rule.get('priority', 100)}: "
+                    f"/{rule['suggest']['skill']} when changed files >= {condition.get('min', 30)}"
+                )
+            )
+            parts.append(
+                TextPart(
+                    f"  include: {', '.join(condition.get('include', [])) or '(all)'}; "
+                    f"exclude: {', '.join(condition.get('exclude', [])) or '(none)'}",
+                    "dim",
+                )
+            )
+            parts.append(TextPart(f"  reason: {rule['suggest']['reason']}", "dim"))
+    if "tested" in payload:
+        parts.append(TextPart(f"tested: {payload['tested']}", "bold"))
+        parts.extend(_hook_data_parts(payload))
+    elif not parts:
+        parts.append(TextPart("(no hook rules)", "dim"))
     return parts
 
 
@@ -513,6 +576,7 @@ RICH_BUILDERS: Final[dict[str, Builder]] = {
     "fields": _fields,
     "config": _config,
     "project": _project,
+    "hooks": _hooks,
 }
 
 
@@ -523,4 +587,6 @@ def render_command(
     builder = RICH_BUILDERS.get(command)
     if builder is None:
         return render_text(command, payload, selection)
-    return render_parts(display, builder(payload, selection))
+    parts = builder(payload, selection)
+    parts.extend(_inline_hook_parts(payload, selection))
+    return render_parts(display, parts)

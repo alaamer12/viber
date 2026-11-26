@@ -29,7 +29,8 @@ The CLI owns census reads/writes and the execution ledger; specialized skills pe
 `viber skill <name>` inspects metadata, not skill execution. Choose by task fit across registered skills,
 not by Viber ownership, and respect a user-chosen task instead of repeatedly reopening lifecycle routing.
 Record real census-registered invocations with `viber use` / `viber outcome`, honor telemetry settings,
-and run `viber lint` after census changes. Reuse fresh reads within a task; refresh when relevant state
+and run `viber lint` after census or documentation changes. Lint also warns on non-`index.md` Markdown
+files under `docs/` with fewer than five lines. Reuse fresh reads within a task; refresh when relevant state
 changes or context resumes, not on every message.
 
 A failed CLI command leaves its dependent facts unverified. Report that failure rather than falling
@@ -111,6 +112,7 @@ Examples:
 | A draft doc, doctrine, or prior answer is being treated as fixed law while drafting | `thaw` |
 | An active Viber area grows fat with finished history (memory rows, superseded docs) | `vcompact` |
 | The same multi-step sequence keeps being hand-assembled for a class of work | `vflow` |
+| Documentation across the repo may be stale, including `AGENTS.md`, specs, indexes, or skill references | `vfresh` |
 | The project has public pages that must be found by search engines | `seo` (from the user's deck, when registered) |
 | The interface needs stronger design quality | A design Skill — from the user's deck when one is registered, such as `impeccable`, otherwise from the Opensource Deck |
 | A web interface needs end-to-end checks | `webapp-testing` (Opensource Deck, unless already registered) |
@@ -412,6 +414,20 @@ Suggest it when:
 
 The Router also runs the suggestion in reverse: when current work matches an existing flow, it points the
 agent at that flow's `sequence.md` (`../commands/flow.md`).
+
+### 5.8. `vfresh`
+
+Purpose: Audit every project-owned document and refresh living docs against current evidence.
+
+Suggest it when:
+
+- a change may have left README, specs, command help, indexes, or skill references stale;
+- `AGENTS.md` no longer matches the project's actual rules or paths;
+- the user asks for a deep audit of all documentation;
+- historical and generated files need to be distinguished from living docs before a refresh.
+
+The Router flags the freshness risk; `vfresh` performs the exhaustive audit, edits living documents directly,
+and reports historical or generated files without rewriting them (`../commands/fresh.md`).
 
 ---
 

@@ -1,6 +1,6 @@
 # Viber — Design Draft Set
 
-> Design drafts for the Viber skill suite shipped at `skills/{viber, vinit, vcompact, vflow, adapt}`
+> Design drafts for the Viber skill suite shipped at `skills/{viber, vinit, vcompact, vflow, vfresh, adapt}`
 > (this project: `F:\Projects\Agent\projects\viber`). These docs are the design; the skills are the
 > enforceable artifact. See `PIPELINE.md` at project root for the draft-to-skill workflow,
 > `README.md` for identity and install, `USAGE.md` for day-to-day commands and pipe patterns.
@@ -30,12 +30,18 @@ Local index: [commands/index.md](commands/index.md)
 | `commands/init.md` | `vinit` — the entry command spec |
 | `commands/compact.md` | `vcompact` — the compaction command spec |
 | `commands/flow.md` | `vflow` — the task-scale flow command spec |
+| `commands/fresh.md` | `vfresh` — the whole-project documentation freshness command spec |
+| `commands/hooks.md` | `viber hooks` — proactive Git change-set advice during reads |
 | `commands/project.md` | `viber project …` / `viber now` — multi-project data, resume, linking, details |
 | `commands/note.md` | `viber note --on` / global `--note` — the agent's self-notes on the census |
 
 ## Bug reports
 
 [bugs/index.md](bugs/index.md) tracks reported defects, their resolutions, and verification evidence.
+
+## Decision records
+
+[decisions/index.md](decisions/index.md) indexes durable architecture decisions and their reversal boundaries.
 
 ## Diagrams
 

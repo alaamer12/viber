@@ -1,6 +1,7 @@
 __pycache__/
 *.tmp
 telemetry.db
+hooks-state.json
 .venv/
 dist/
 .pytest_cache/

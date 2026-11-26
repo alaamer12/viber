@@ -1,6 +1,6 @@
+import os
 from dataclasses import asdict
 from importlib.resources import files
-import os
 from pathlib import Path
 from typing import Annotated
 
@@ -21,6 +21,7 @@ from viber.cli.deps import (
 )
 from viber.core import bootstrap, projects
 from viber.core.lint import summarize
+from viber.data import hooks_store
 from viber.data.skill_registry import conflicting_sources, scan_skills
 from viber.data.store import CENSUS_NAME, DEFAULT_DATA_DIR, CensusError
 from viber.models.domain import FormatKind
@@ -66,7 +67,7 @@ def init_at(
     if target.exists() or target.is_symlink():
         raise CensusError(f"refusing to overwrite census: {target}")
     seed, source = bootstrap.load_seed()
-    protected = [target, *([source] if source else [])]
+    protected = [target, *([source] if source else []), *hooks_store.paths(target)]
     resource = files("viber.data").joinpath("seed.json")
     if isinstance(resource, Path):
         protected.append(resource)
@@ -80,6 +81,11 @@ def init_at(
     data.project_id = pid
     if not failed:
         bootstrap.create_census(target, data)
+        try:
+            hooks_store.create_empty(target.parent / hooks_store.HOOKS_FILE)
+        except hooks_store.HookError as exc:
+            target.unlink(missing_ok=True)
+            raise CensusError(str(exc)) from exc
         projects.register_project(os.environ, pid, project_dir, data.name)
     payload = {
         "census": target.resolve().as_posix(),
@@ -102,6 +108,11 @@ def init_at(
                     TextPart(f"  id:    {pid}"),
                     TextPart(f"  name:  {data.name}"),
                     TextPart(f"  dir:   {project_dir.as_posix()}"),
+                    TextPart(
+                        "  hooks:  "
+                        + (target.parent / hooks_store.HOOKS_FILE).resolve().as_posix()
+                        + " (empty)"
+                    ),
                     TextPart(f"  resume from anywhere:  viber --project {pid} <command>"),
                     TextPart("  record the id in AGENTS.md — it is not sensitive."),
                     TextPart(

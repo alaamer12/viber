@@ -264,7 +264,7 @@ FIELD_DOCS: Final[tuple[FieldDoc, ...]] = (
     ),
     _f(
         "skill.owned", "bool", default="false",
-        written="add-skill false; true for the project's own five",
+        written="seed; add-skill defaults false",
         used="skill_dir_on_disk: owned paths resolve against the census dir, "
         "not the deck registry",
         meaning="whether the project itself owns the skill files",
@@ -536,7 +536,7 @@ FIELD_DOCS: Final[tuple[FieldDoc, ...]] = (
     _f(
         "frontmatter.hooks", "nested map", written="the skill author",
         used="host harness hook wiring (e.g. Stop -> hooks -> command/timeout); "
-        "safe frontmatter parsing preserves nesting, but viber never executes hooks",
+        "safe frontmatter parsing preserves nesting, but viber never executes frontmatter hooks",
         meaning="commands the host runs at hook points",
     ),
     _f(
@@ -547,12 +547,12 @@ FIELD_DOCS: Final[tuple[FieldDoc, ...]] = (
     _f(
         "frontmatter.viber", "part | separated | excluded", written="the skill author",
         used="supervision umbrella membership declared on the skill "
-        "(spec: supervision.md 4, router.md); deck membership stays the primary gate; "
-        "no SKILL.md carries the tag yet",
-        meaning="whether the skill's relocatable output reroutes under .viber/",
+        "(spec: supervision.md 4, router.md); deck membership stays the primary gate",
+        meaning="whether the skill's relocatable output reroutes under .viber/; "
+        "the tag declares participation while deck membership remains the primary gate",
     ),
     # ---------------------------------------------------- config.json layers
-    # The five chain keys of .viber/.data/config.json and the user file (config.md owns
+    # The six chain keys of .viber/.data/config.json and the user file (config.md owns
     # the chain; these rows state what each key IS and who consumes it).
     _f(
         "config.census", "path", written="`viber config set census <path>` (-u for the user layer)",
@@ -584,6 +584,60 @@ FIELD_DOCS: Final[tuple[FieldDoc, ...]] = (
         used="gates loading .viber/plugins/*.py — off by default: a machine runs no "
         "code it did not explicitly enable",
         meaning="the internal-extension switch (registry seam)",
+    ),
+    # ---------------------------------------------------- hooks.json + runtime state
+    _f(
+        "hooks.version", "int", written="`viber init` / `viber hooks`",
+        used="hook schema validation", meaning="hook definition format version",
+    ),
+    _f(
+        "hooks.settings.max", "int", written="hook file author",
+        used="caps unique inline suggestions after same-skill merging",
+        meaning="maximum suggestions shown from one evaluation",
+    ),
+    _f(
+        "hooks.rules[].id", "name", required=True, written="`viber hooks add --id`",
+        used="management commands, ordering tie-break, suppression state key",
+        meaning="stable project-local rule identity",
+    ),
+    _f(
+        "hooks.rules[].enabled", "bool", written="`viber hooks enable|disable`",
+        used="rule evaluation gate", meaning="whether the rule can suggest a skill",
+    ),
+    _f(
+        "hooks.rules[].priority", "int", written="`viber hooks add --priority`",
+        used="ascending rule order before id tie-break",
+        meaning="lower values are considered first",
+    ),
+    _f(
+        "hooks.rules[].when.git.changed_files.min", "int", written="`viber hooks add --min-files`",
+        used="changed-path threshold", meaning="minimum matching changed paths required",
+    ),
+    _f(
+        "hooks.rules[].when.git.changed_files.include", "list<glob>",
+        written="`viber hooks add --path-include`",
+        used="project-relative case-insensitive path matching",
+        meaning="paths eligible for the changed-file count",
+    ),
+    _f(
+        "hooks.rules[].when.git.changed_files.exclude", "list<glob>",
+        written="`viber hooks add --path-exclude`",
+        used="removes matching paths after include matching",
+        meaning="project-local exclusions from the changed-file count",
+    ),
+    _f(
+        "hooks.rules[].suggest.skill", "name", required=True, written="`viber hooks add --skill`",
+        used="inline recommendation target; validated against census skills",
+        meaning="skill suggested when the rule matches; never auto-invoked",
+    ),
+    _f(
+        "hooks.rules[].suggest.reason", "str", required=True, written="`viber hooks add --reason`",
+        used="inline suggestion explanation", meaning="why the skill fits the Git signal",
+    ),
+    _f(
+        "hook-state.fingerprints", "map<rule-id, hash>", written="hook evaluator",
+        used="suppresses repeats for the same rule, HEAD, and path/status set",
+        meaning="runtime-only suppression state; ignored by Git",
     ),
     # ---------------------------------------------------- telemetry database
     # .viber/.data/telemetry.db (next to the census): one row per recorded call.

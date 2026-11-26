@@ -34,6 +34,7 @@ EXPECTED = sorted(
         "now",
         "project",
         "registry",
+        "hooks",
     ]
 )
 

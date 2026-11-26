@@ -51,6 +51,7 @@
         "update",
         "vcompact",
         "vflow",
+        "vfresh",
         "viber",
         "vinit"
       ]
@@ -196,7 +197,8 @@
         "mistakes"
       ],
       "commands": [
-        "vcompact"
+        "vcompact",
+        "vfresh"
       ]
     }
   ],
@@ -2951,7 +2953,7 @@
     "viber": {
       "version": "1.0.0",
       "type": "meta",
-      "description": "The Viber regime — disciplined vibe-engineering. In a project declaring Viber, use the viber CLI for live census state, next-step reasoning, and recorded skill execution; reading this skill never substitutes for running the CLI. Start or resume with viber situation. Domain content stays with its owning skill and the ledger points to it (never copies); ownerless relocatable knowledge lands under .viber/, code and root-files stay untouched, questions / decisions / learned facts go to the Markdown memory ledger, and drafts stay revisable in [DR]. Recurring skills that were started but never ok-ed stay visible in a cross-step REVISIT pool; --note / viber note keep self-notes on the card; viber use records a batch; multi-project data resumes with --project <id> / viber now and re-binds a moved folder with viber project link. Sibling skills vinit, vcompact and vflow guide entry, compaction and task-scale flows; they are not shell commands. Not a replacement for the specialized skill that does the actual task.",
+      "description": "The Viber regime — disciplined vibe-engineering. In a project declaring Viber, use the viber CLI for live census state, next-step reasoning, and recorded skill execution; reading this skill never substitutes for running the CLI. Start or resume with viber situation. Domain content stays with its owning skill and the ledger points to it (never copies); ownerless relocatable knowledge lands under .viber/, code and root-files stay untouched, questions / decisions / learned facts go to the Markdown memory ledger, and drafts stay revisable in [DR]. Recurring skills that were started but never ok-ed stay visible in a cross-step REVISIT pool; --note / viber note keep self-notes on the card; viber use records a batch; multi-project data resumes with --project <id> / viber now and re-binds a moved folder with viber project link. Sibling skills vinit, vcompact, vflow and vfresh guide entry, compaction, task-scale flows and documentation freshness; they are not shell commands. Not a replacement for the specialized skill that does the actual task.",
       "use_cases": [
         "the project declares the Viber regime",
         "routing: what comes next in the lifecycle",
@@ -3456,6 +3458,52 @@
         "consumes": [
           "recurring work pattern",
           "existing skills"
+        ],
+        "blockers": []
+      },
+      "history": [],
+      "notes": []
+    },
+    "vfresh": {
+      "version": "1.0.0",
+      "type": "meta",
+      "description": "Viber documentation-freshness command: audits every project-owned document, traces each claim to current code, config, tests, and explicit decisions, directly refreshes living docs including AGENTS.md, and reports historical or generated files without rewriting them. Use for /vfresh, deep doc audits, stale documentation, or whole-repo freshness checks.",
+      "use_cases": [
+        "auditing every project document for staleness",
+        "refreshing AGENTS.md and living specs after implementation changes",
+        "reconciling documentation indexes counts commands and diagrams"
+      ],
+      "deck": "author",
+      "path": "skills/vfresh",
+      "owned": true,
+      "recurring": false,
+      "content": {
+        "entry": "SKILL.md",
+        "references": [
+          "references/fresh.md"
+        ],
+        "assets": [
+          "assets/diagrams/fresh-flow.mmd"
+        ],
+        "examples": []
+      },
+      "fit": {
+        "role": "Documentation freshness: whole-project claim audit and direct refresh",
+        "when": "User asks to check all docs, refresh stale documentation, or audit AGENTS.md and the full doc surface",
+        "doing": "Inventory every project-owned document, trace each claim to current evidence, refresh living docs, and report historical or generated files without rewriting them.",
+        "why": "Documentation is operational instructions; stale copies make agents act on facts that are no longer true.",
+        "serves": [],
+        "after": [],
+        "before": [],
+        "with": [],
+        "produces": [
+          "refreshed living documentation",
+          "vfresh coverage and gap report"
+        ],
+        "consumes": [
+          "tracked and untracked project docs",
+          "current code config tests and decisions",
+          "session context"
         ],
         "blockers": []
       },

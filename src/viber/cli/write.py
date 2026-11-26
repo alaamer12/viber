@@ -258,7 +258,7 @@ def lint_cmd(
     banner: BannerOpt = True,
     no_rich: NoRichOpt = False,
 ) -> int:
-    """Audit the census; deck conflicts surface as ASK USER decisions."""
+    """Audit the census and docs scaffolds; deck conflicts surface as ASK USER decisions."""
     g = Globals(
         census, fmt, out, force, profile, include, exclude,
         no_rich=no_rich, project=project, banner=banner,

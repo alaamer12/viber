@@ -40,7 +40,7 @@ Port settled design into `skills/`. This is a **rewrite**, not a copy:
 
 Promotion checklist:
 
-1. Identify which skill owns the concern (`viber`, `vinit`, `vcompact`, `vflow`, `adapt`).
+1. Identify which skill owns the concern (`viber`, `vinit`, `vcompact`, `vflow`, `vfresh`, `adapt`).
 2. Write or update the reference file in `skills/<name>/references/`.
 3. Update `skills/<name>/SKILL.md` dispatcher if the load-table or mode changed.
 4. Update `skills/<name>/assets/` if templates or diagrams changed.
@@ -101,7 +101,8 @@ viber config list                # settings chain: value, source layer, default 
 viber config set profile full    # state a preference once; explicit flags still win
 viber skill idea-md --content    # content file paths only — what files to read
 viber next                      # what to do next, and why
-viber lint                      # audit census; deck conflicts surface as ASK USER
+viber lint                      # audit census + docs scaffolds; deck conflicts surface as ASK USER
+viber hooks list                # project-local proactive advisory rules
 viber use idea-md               # record invocation (AGENTS.md instruction)
 viber set idea-md blockers '["awaiting user concept"]'
 viber refresh idea-md           # re-read frontmatter from disk
@@ -152,7 +153,9 @@ instead — the answer never goes empty while the step has work.
 
 `viber lint` audits the census read-only: schema keys, type/phase enums, dangling
 relations and serves, broken skill paths, census-vs-disk version drift, deck-membership mismatches,
-candidates missing from the census, unclassified overlaps. It exits 1 on errors or open decisions.
+candidates missing from the census, unclassified overlaps. It also scans Markdown files under the
+project's `docs/` tree and warns when a non-`index.md` file has fewer than five lines, exposing
+unfinished scaffolds without treating mapping files as content. It exits 1 on errors or open decisions.
 `viber lint --remote` (`-R`) adds the network truth for decks declaring a `remote`: the deck's local clone
 HEAD is compared against `origin` HEAD — `remote-differs` (pull + `viber refresh --all` fixes it),
 `remote-unreachable` (offline is a skip, not a census failure), and `remote-no-clone` (a declared remote
@@ -196,7 +199,7 @@ projects/viber/
 ├── README.md          project identity and map
 ├── PIPELINE.md        this file
 ├── pyproject.toml     uv/hatchling package definition (console script: viber)
-├── viber.json         master seed census (42 skills, decks, lifecycle)
+├── viber.json         master seed census (43 skills, decks, lifecycle)
 ├── src/viber/     the CLI: cli (parsing) · core (rules) · data (IO) · output (shaping)
 ├── tests/             pytest suites incl. byte-exact seed round-trip parity
 ├── docs/              design drafts [DR]
@@ -215,7 +218,12 @@ projects/viber/
 │   │   ├── index.md
 │   │   ├── init.md
 │   │   ├── compact.md
-│   │   └── flow.md
+│   │   ├── flow.md
+│   │   ├── fresh.md
+│   │   └── hooks.md
+│   ├── decisions/      durable architecture decision records
+│   │   ├── index.md
+│   │   └── 001-hooks-architecture.md
 │   ├── future/        parked material not yet owned by any spec
 │   └── diagrams/      .mmd sources
 └── skills/            shipped agent skills [IP]
@@ -223,5 +231,6 @@ projects/viber/
     ├── vinit/         entry command
     ├── vcompact/      compaction command
     ├── vflow/         flow command
+    ├── vfresh/        documentation freshness command
     └── adapt/         gap-filling intermediate
 ```

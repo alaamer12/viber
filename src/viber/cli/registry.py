@@ -27,6 +27,11 @@ SUBAPPS: tuple[tuple[str, str, str], ...] = (
         "Multi-project — create, resume (use), re-link a moved folder, list, status",
         "viber.cli.project_cmd",
     ),
+    (
+        "hooks",
+        "Proactive advisory rules — Git change-set suggestions, never automatic execution",
+        "viber.cli.hooks_cmd",
+    ),
 )
 
 

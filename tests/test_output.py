@@ -58,6 +58,7 @@ def test_standard_selection_order() -> None:
         "use_cases",
         "fit",
         "content",
+        "hooks",
     ]
     assert "history" not in sel and "notes" not in sel and "long_hints" not in sel
 

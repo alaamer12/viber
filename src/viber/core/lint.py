@@ -1,6 +1,7 @@
 """Lint: cross-checks over the validated census. Schema/enum validity is already
 guaranteed by pydantic at load; what remains is referential integrity, disk drift,
-the conflicts that need a human decision, and — on --remote — deck git remotes.
+unfinished documentation scaffolds, the conflicts that need a human decision,
+and — on --remote — deck git remotes.
 """
 
 import subprocess
@@ -10,6 +11,8 @@ from typing import Any, Final
 
 from viber.core.census_ops import entry_of, rels
 from viber.core.mutations import skill_dir_on_disk
+from viber.core.projects import project_dir_for_census
+from viber.data import hooks_store
 from viber.data.frontmatter import parse_frontmatter
 from viber.models.domain import Finding, Severity
 from viber.models.limits import LIMITS
@@ -172,6 +175,56 @@ def check_deck_remotes(
     return findings
 
 
+_SCAFFOLD_DOC_MIN_LINES: Final = 5
+
+
+def check_scaffold_docs(census_path: Path) -> list[Finding]:
+    project_dir = project_dir_for_census(census_path)
+    findings: list[Finding] = []
+    for path in sorted((project_dir / "docs").rglob("*.md")):
+        if path.name == "index.md" or not path.is_file():
+            continue
+        line_count = len(path.read_text(encoding="utf-8-sig").splitlines())
+        if line_count < _SCAFFOLD_DOC_MIN_LINES:
+            findings.append(
+                Finding(
+                    Severity.WARNING,
+                    "scaffold-doc",
+                    path.relative_to(project_dir).as_posix(),
+                    f"only {line_count} lines; documents need at least "
+                    f"{_SCAFFOLD_DOC_MIN_LINES} — possible unfinished scaffold",
+                )
+            )
+    return findings
+
+
+def check_hooks(census: Census, census_path: Path) -> list[Finding]:
+    config_path, state_path = hooks_store.paths(census_path)
+    if not config_path.is_file():
+        return []
+    findings: list[Finding] = []
+    try:
+        config = hooks_store.load_config(config_path)
+    except hooks_store.HookError as exc:
+        return [Finding(Severity.ERROR, "hook-config", str(config_path), str(exc))]
+    for rule in config.rules:
+        if rule.suggest.skill not in census.skills:
+            findings.append(
+                Finding(
+                    Severity.ERROR,
+                    "hook-skill",
+                    rule.id,
+                    f"targets unknown skill '{rule.suggest.skill}'",
+                )
+            )
+    if state_path.is_file():
+        try:
+            hooks_store.load_state(state_path)
+        except hooks_store.HookError as exc:
+            findings.append(Finding(Severity.WARNING, "hook-state", str(state_path), str(exc)))
+    return findings
+
+
 def run_lint(
     census: Census,
     census_path: Path,
@@ -275,6 +328,8 @@ def run_lint(
     if remote:
         findings.extend(check_deck_remotes(census, census_path.parent, run_git))
 
+    findings.extend(check_scaffold_docs(census_path))
+    findings.extend(check_hooks(census, census_path))
     findings.extend(run_limit_checks(census))
     return findings
 
