@@ -1,6 +1,7 @@
-# Viber Memory — Settled
+# Viber Memory — Settled (Pointer Index)
 
-Questions this project has answered. During Draft [DR] these are provisional and revisable (see `thaw`).
+Thin index of answered questions. **Pointer, never copy:** keep answers <= 2 lines and link the owning spec.
+During `[DR]`, entries are `provisional` (revisable via `thaw`). Compact when > 80 rows or > 25 KB.
 
-| # | Question | Answer | Reason | Kind | Settled | Provisional |
-|---|---|---|---|---|---|---|
+| # | Question | Short Answer (<= 2 lines) | Owning Doc Pointer | Settled | State |
+|---|---|---|---|---|---|

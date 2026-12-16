@@ -1,6 +1,6 @@
-# Viber Memory — Open Questions
+# Viber Memory — Open & Deferred Questions
 
-Questions this project has not answered yet. When one is answered, move it to settled.md.
+Unanswered questions only. When answered: propagate to the owning spec first, then move a 1-line pointer to `settled.md`.
 
-| # | Question | Description / clarification | What blocks it now | Raised | Status |
+| # | Question | Clarification | What blocks it now | Raised | Status |
 |---|---|---|---|---|---|

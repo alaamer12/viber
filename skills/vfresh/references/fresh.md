@@ -1,4 +1,6 @@
-# vfresh — full audit and refresh contract
+# vfresh — Optional Documentation Freshness & Spec Grammar Audit (Pure & CLI)
+
+> **Optional on-demand utility:** Run when requested or after major refactors. Works identically in `Mode: pure` and `Mode: cli`.
 
 ## 1. Discover the whole documentation surface
 
@@ -143,7 +145,7 @@ Perform both directions:
 2. **Positive sweep** — confirm the new claim appears in every intended surface.
 3. **Pointer check** — resolve relative links, anchors, file paths, command names, and skill references.
 4. **Metadata check** — verify frontmatter names, folders, versions, descriptions, and participation tags.
-5. **Inventory check** — reconcile counts, deck membership, indexes, and trees in both directions.
+5. **Inventory & Spec Grammar check** — reconcile counts, derived lens `index.md` maps, and trees; run `check_specs.mjs` and `check_orphans.mjs` when Node is available to verify YAML `state` / `basis` / `uses:` links, enforce the **Graduation Rule** in `steering-tech`, and enforce the **Promotion Law** (`docs/_shared/<lens>/`) in `feature-driven` projects.
 6. **Project checks** — run declared documentation tests, lint, typecheck, or build only when relevant and available. Never install dependencies as part of the audit.
 7. **Diff review** — confirm every changed line belongs to the freshness change.
 

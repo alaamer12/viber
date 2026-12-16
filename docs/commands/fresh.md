@@ -1,10 +1,10 @@
 # Viber — `vfresh` (Documentation Freshness)
 
-> The `vfresh` command spec: audit every project-owned document, refresh living docs in place, and preserve history and generated output.
+> **Optional on-demand utility (Pure & CLI):** Design draft `[DR]` · Shipped as [`skills/vfresh/references/fresh.md`](../../skills/vfresh/references/fresh.md) · Diagram: [`../diagrams/fresh-flow.mmd`](../diagrams/fresh-flow.mmd).
 
 ## 1. Overview
 
-`vfresh` is Viber's documentation-freshness Skill and a Viber command. It checks the whole documentation surface—not only `docs/`—against current code, configuration, schemas, tests, and explicit decisions. It directly refreshes living documents, including root `AGENTS.md`, and reports historical, generated, vendored, or unresolved files without rewriting them.
+`vfresh` is Viber's **optional, on-demand** documentation-freshness and Spec Grammar audit Skill. It checks the whole documentation surface—not only `docs/`—against current code, configuration, schemas, tests, and explicit decisions, validates Specialist Lens YAML frontmatter (`state`, `uses`, `basis`) via `check_specs.mjs` and `check_orphans.mjs`, enforces the Graduation Rule and Feature-Driven Promotion Law, and refreshes living documents directly while preserving history and generated output. Works in both `Mode: pure` and `Mode: cli`.
 
 ```text
 /vfresh                         # audit and refresh every project-owned document
@@ -85,9 +85,10 @@ When intent and implementation disagree, record the conflict. Do not rewrite int
 3. Trace each claim to its source of truth.
 4. Record a verdict: current, stale, partial, broken, conflicting, or unknown.
 5. Refresh stale living documents in place.
-6. Synchronize every dependent copy, index, count, example, command, and diagram.
-7. Re-sweep old and new claims, resolve pointers, and review the diff.
-8. Report coverage, changes, preserved files, blockers, and verification.
+6. Synchronize every dependent copy, index, derived lens `index.md`, count, example, command, and diagram.
+7. Run `node skills/viber/scripts/check_specs.mjs <docs-root>` and `check_orphans.mjs <docs-root>` when available; audit `state` (`verified` only with code/test evidence, otherwise `stale`), verify **Graduation Rule** compliance in `steering-tech`, and check **Promotion Law** (`docs/_shared/<lens>/`) when `Topology: feature-driven`.
+8. Re-sweep old and new claims, resolve pointers, and review the diff.
+9. Report coverage, changed files, remaining `stale` specs, Graduation/Promotion violations, preserved files, blockers, and verification.
 
 Use bounded parallel agents for large inventories. Subagents report drift with evidence; the parent reconciles and performs every edit.
 

@@ -12,6 +12,8 @@ Local index: [regime/index.md](regime/index.md)
 
 | Document | Concern it owns |
 |---|---|
+| `regime/modes.md` | `pure` (default, zero-CLI) vs. `cli` (opt-in) modes and switching rules |
+| `regime/spec-grammar.md` | Unified Specialist Lens Spec Grammar, `state`/`uses`/`basis` frontmatter, Graduation Rule, `project-driven` vs. `feature-driven` |
 | `regime/lifecycle.md` | the lifecycle phases inside project phases [DR][IP][PP], their Skills, shared/intermediate capabilities, the commands (7.8), the Skills inventory |
 | `regime/router.md` | the Router layer — tracking, next-step logic, suggestions, warnings, state |
 | `regime/supervision.md` | the umbrella — activation, participation, rerouting rule |

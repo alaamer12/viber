@@ -1,47 +1,30 @@
 ---
 name: vflow
-version: 1.0.0
-description: 'Viber flow command: captures a recurring class of work as a task-scale mini-lifecycle — three small files under .viber/flow/<name>/: sequence.md (the source: per-step contract with skill, input, output, done-gate, on-fail), lifecycle.md (the readable map of stages and gates), lifecycle.mmd (the picture, per use-mmd). Steps compose existing Skills only; a flow orders work and never overrides project policy. Supports create / list / edit and running a flow step by step.'
-when_to_use: /vflow, "how we always do X", the same multi-step sequence keeps being hand-assembled for the same kind of work, or current work matches an existing flow and its sequence should be followed.
+version: 2.0.0
+state: stable
+specialized: none
+description: 'Optional on-demand Viber utility: captures a genuinely recurring multi-step workflow (done manually 2+ times) as a small 3-file mini-lifecycle under .viber/flow/{name}/ (sequence.md, lifecycle.md, lifecycle.mmd). Works in both Pure and CLI modes. Never mandatory ceremony and never overrides project policy.'
+when_to_use: /vflow, "how we always do X", or when the exact same multi-step workflow has already been hand-assembled 2+ times and deserves a lightweight repeatable sequence.
 argument-hint: "[create <name> | list | edit <name> | run <name>]"
 ---
 
-# vflow — mini-Vibers for repeated work
+# vflow — Optional Task-Scale Workflows (Pure & CLI Compatible)
 
-A flow is Viber at task scale: same anatomy (stages, gates, Skills doing the work), scoped to one journey
-like `create-new-page` or `hotfix`.
+> **Optional utility:** Only create a flow after a multi-step journey (like `add-new-chart-with-tests` or
+> `release-hotfix`) has actually repeated 2+ times. Never pre-invent flows upfront.
 
-## create <name>
+## `create <name>`
+1. **Confirm the steps:** trigger, ordered steps, owning Skill or command per step, done-gate, on-fail behavior,
+   and where outputs land (obeying `spec-grammar.md` and `structure.md`).
+2. Populate `.viber/flow/<name>/` from `assets/templates/`: `sequence.md` (source of truth), `lifecycle.md`, `lifecycle.mmd`.
+3. Keep small (~10 steps max; split if longer).
 
-1. **Grill the steps** before writing anything: what starts this flow, the ordered steps, which Skill or
-   command does each, what counts as done per step, what happens on a miss, where each step's output lands
-   (umbrella rules apply).
-2. Fill the three files from `assets/templates/` into `.viber/flow/<name>/` — sequence.md first (it is the
-   source), then the map, then the diagram.
-3. Steps must reference existing Skills. A step nobody owns is not invented — it is an `adapt` signal.
-4. Keep it small: near ten steps max; longer is two flows.
-
-## list / edit
-
-List flows with one-line purposes from their lifecycle.md. Edits land in sequence.md first; map and diagram
-follow it (truth order). During [DR] flows are revisable like any draft.
-
-## run <name>
-
-Read `sequence.md`, walk rows in order: run the step through its Skill → check the done-gate → on a miss
-follow on-fail. Findings that surface go to the memory ledger (`viber` skill → `references/memory.md`). A
-discovered step updates sequence.md in the same change.
-
-## Load when detail is needed
+## `list` / `edit` / `run <name>`
+- `list`: summarize flows from their `lifecycle.md`.
+- `edit`: update `sequence.md` first, then sync `lifecycle.md` and `lifecycle.mmd`.
+- `run`: walk `sequence.md` row by row, verify done-gates, and capture operational traps in `.viber/session/HANDOFF.md`.
 
 | Need | Read |
 |---|---|
-| Full spec (truth order, rules, boundaries, open items) | `references/flow.md` |
-| The pipeline diagram | `assets/diagrams/flow-flow.mmd` |
-| Seeds for a new flow folder | `assets/templates/` |
-
-## What this command is not
-
-Not a second Viber (no copying the four phases), not a governor (project policy outranks any flow row),
-not a place for machinery beyond three small files — and no invented steps: a flow is the project's route
-through Skills it already has.
+| Full spec | `references/flow.md` |
+| Pipeline diagram & templates | `assets/diagrams/flow-flow.mmd` · `assets/templates/` |

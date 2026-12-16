@@ -2951,9 +2951,9 @@
       "notes": []
     },
     "viber": {
-      "version": "1.0.0",
+      "version": "2.0.0",
       "type": "meta",
-      "description": "The Viber regime — disciplined vibe-engineering. In a project declaring Viber, use the viber CLI for live census state, next-step reasoning, and recorded skill execution; reading this skill never substitutes for running the CLI. Start or resume with viber situation. Domain content stays with its owning skill and the ledger points to it (never copies); ownerless relocatable knowledge lands under .viber/, code and root-files stay untouched, questions / decisions / learned facts go to the Markdown memory ledger, and drafts stay revisable in [DR]. Recurring skills that were started but never ok-ed stay visible in a cross-step REVISIT pool; --note / viber note keep self-notes on the card; viber use records a batch; multi-project data resumes with --project <id> / viber now and re-binds a moved folder with viber project link. Sibling skills vinit, vcompact, vflow and vfresh guide entry, compaction, task-scale flows and documentation freshness; they are not shell commands. Not a replacement for the specialized skill that does the actual task.",
+      "description": "The Viber v2 regime — disciplined vibe-engineering with two modes: Pure (default, zero-CLI umbrella) and CLI (opt-in live census/telemetry). Organizes project knowledge under a single umbrella using Ownership + the Graduation Rule, a unified Specialist Lens Spec Grammar (Abstraction-Concrete, _context.md basis, state/uses frontmatter, derived index.md), selectable docs topology (project-driven or feature-driven with _shared/ promotion), outcome-driven flexible workflows (sequential 100% or batched ~90%), and cleanly separated Agent Session Continuity (.viber/session/) vs thin-pointer project ledgers (.viber/memory.md, settled.md, learnt.md). Optional sibling utilities (vinit, vcompact, vflow, vfresh, adapt) assist on demand and are never mandatory ceremony.",
       "use_cases": [
         "the project declares the Viber regime",
         "routing: what comes next in the lifecycle",
@@ -2969,7 +2969,9 @@
           "references/config.md",
           "references/lifecycle.md",
           "references/memory.md",
+          "references/modes.md",
           "references/router.md",
+          "references/spec-grammar.md",
           "references/structure.md",
           "references/supervision.md"
         ],
@@ -2980,6 +2982,8 @@
           "assets/diagrams/supervision-flow.mmd",
           "assets/templates/learnt.md",
           "assets/templates/memory.md",
+          "assets/templates/session-active.md",
+          "assets/templates/session-handoff.md",
           "assets/templates/settled.md"
         ],
         "examples": []
@@ -3014,6 +3018,10 @@
       "history": [
         {
           "date": "2026-11-17",
+          "event": "refreshed from disk"
+        },
+        {
+          "date": "2026-12-16",
           "event": "refreshed from disk"
         }
       ],
@@ -3145,9 +3153,9 @@
       "notes": []
     },
     "adapt": {
-      "version": "1.0.0",
+      "version": "2.0.0",
       "type": "meta",
-      "description": "Grows a project''s own Viber version. Viber has fixed foundations, but no two projects walk the same path. When the journey needs a capability nothing covers, adapt proves the gap is real by walking a short ladder (a Viber or deck Skill, a project document, an installable Skill, a how-to recipe) and only when every rung fails creates a small project Skill, preferably an extension of the closest existing Skill. Every adaptation is recorded in the Viber section of the project''s AGENTS.md. Never edits the fixed base, never runs what it creates, never creates a Skill where a document, rule or existing Skill would do. Triggers: ''we keep doing this by hand'', ''no skill covers this'', ''this project needs its own skill'', ''adapt''. Not catalog authoring (skill-creator), fixed recipes (how-to-do), the rest of the rulebook (agents-md).",
+      "description": "Extends a project's Viber setup when existing Backbone or Specialist Lens skills leave a proven gap. Walks a short ladder (existing skill -> project doc -> installable skill -> new Specialist Lens conforming to spec-grammar.md -> small project skill) and records adaptations in AGENTS.md under ## Viber. Works in both Pure and CLI modes.",
       "use_cases": [
         "capability gap surfaced by a lifecycle walk",
         "the project needs its own Viber variant",
@@ -3190,7 +3198,12 @@
         ],
         "blockers": []
       },
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-16",
+          "event": "refreshed from disk"
+        }
+      ],
       "notes": []
     },
     "thaw": {
@@ -3327,9 +3340,9 @@
       "notes": []
     },
     "vinit": {
-      "version": "1.0.0",
+      "version": "2.0.0",
       "type": "meta",
-      "description": "Viber entry command (written /viber init in the spec): indexes the user''s registered Skill deck into .viber/registry.md, asks which deck Skills to exclude from the supervision umbrella and states each consequence, bootstraps the memory files and the project layout''s .gitignore duties, writes the AGENTS.md Viber declaration (the activation marker), then starts the lifecycle at the right step. Re-runnable: refreshes the registry, never erases memory. Not for authoring the rest of AGENTS.md (agents-md owns that) and not for choosing skills.",
+      "description": "Viber v2 entry command: sets up Viber in a project in either Pure mode (default, zero-CLI) or CLI mode (opt-in), selects documentation topology (project-driven or feature-driven with _shared/ promotion), seeds Agent Session Continuity (.viber/session/HANDOFF.md + ACTIVE.md) and thin-pointer memory ledgers, configures .gitignore layout duties, writes the ## Viber declaration in AGENTS.md, and optionally indexes the skill registry. Safe to re-run: never erases memory or session handoffs.",
       "use_cases": [
         "the first Viber run in a project",
         "registry refresh after the deck changed",
@@ -3369,13 +3382,18 @@
         ],
         "blockers": []
       },
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-16",
+          "event": "refreshed from disk"
+        }
+      ],
       "notes": []
     },
     "vcompact": {
-      "version": "1.0.0",
+      "version": "2.0.0",
       "type": "meta",
-      "description": "Viber compaction command: moves accumulated finished history — settled memory rows, superseded doc iterations, finished task trails, keeper artifact batches — into a manifest-first, restorable archive under .viber/.compact/<id>/, freeing active disk and attention while keeping everything reachable. Never touches active work; ambiguous targets are asked with a recommendation. Supports /vcompact restore <id> (move back, collisions asked). Not a backup, not a delete, not automatic — and not a cleaner for code.",
+      "description": "Optional on-demand Viber utility: archives accumulated cold history — propagated settled.md rows, superseded doc iterations, finished task trails, keeper artifacts — into a manifest-first, restorable archive under .viber/.compact/{id}/. Works in both Pure and CLI modes. Never automatic and never mandatory ceremony; use when settled.md exceeds ~80 rows / 25 KB or a project phase closes.",
       "use_cases": [
         "archiving settled memory rows",
         "clearing superseded doc iterations",
@@ -3414,13 +3432,18 @@
         ],
         "blockers": []
       },
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-16",
+          "event": "refreshed from disk"
+        }
+      ],
       "notes": []
     },
     "vflow": {
-      "version": "1.0.0",
+      "version": "2.0.0",
       "type": "meta",
-      "description": "Viber flow command: captures a recurring class of work as a task-scale mini-lifecycle — three small files under .viber/flow/<name>/: sequence.md (the source: per-step contract with skill, input, output, done-gate, on-fail), lifecycle.md (the readable map of stages and gates), lifecycle.mmd (the picture, per use-mmd). Steps compose existing Skills only; a flow orders work and never overrides project policy. Supports create / list / edit and running a flow step by step.",
+      "description": "Optional on-demand Viber utility: captures a genuinely recurring multi-step workflow (done manually 2+ times) as a small 3-file mini-lifecycle under .viber/flow/{name}/ (sequence.md, lifecycle.md, lifecycle.mmd). Works in both Pure and CLI modes. Never mandatory ceremony and never overrides project policy.",
       "use_cases": [
         "a recurring task chain worth a mini-lifecycle",
         "writing sequence.md contracts per step",
@@ -3461,13 +3484,18 @@
         ],
         "blockers": []
       },
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-16",
+          "event": "refreshed from disk"
+        }
+      ],
       "notes": []
     },
     "vfresh": {
-      "version": "1.0.0",
+      "version": "2.0.0",
       "type": "meta",
-      "description": "Viber documentation-freshness command: audits every project-owned document, traces each claim to current code, config, tests, and explicit decisions, directly refreshes living docs including AGENTS.md, and reports historical or generated files without rewriting them. Use for /vfresh, deep doc audits, stale documentation, or whole-repo freshness checks.",
+      "description": "Optional on-demand Viber documentation-freshness utility: audits project-owned docs against current code, config, and tests; validates Specialist Lens frontmatter (state, uses, basis) via check_specs.mjs and check_orphans.mjs; refreshes stale living docs including AGENTS.md; and reports historical or generated files without rewriting them. Works in both Pure and CLI modes.",
       "use_cases": [
         "auditing every project document for staleness",
         "refreshing AGENTS.md and living specs after implementation changes",
@@ -3507,7 +3535,12 @@
         ],
         "blockers": []
       },
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-16",
+          "event": "refreshed from disk"
+        }
+      ],
       "notes": []
     }
   },

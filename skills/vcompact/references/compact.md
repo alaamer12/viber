@@ -1,13 +1,8 @@
-# Viber — `vcompact` (Making Room)
+# Viber — `vcompact` (Making Room, Optional On-Demand)
 
 ## 1. Overview
 
-`vcompact` is Viber's compaction Skill and a Viber **command** (`viber` skill → `references/lifecycle.md` 7.8 — a real Skill whose
-name carries the `v` prefix). It takes the resources a project accumulates — settled memory rows that
-became history, superseded doc iterations, finished task trails, artifact batches worth keeping — and
-moves them into a timestamped, indexed archive under `.viber/.compact/<id>/`, freeing the active workspace
-for new work. It runs when the user asks or when the Router flags that an area has grown fat with history;
-it is always optional — "in order to free space, if needed."
+`vcompact` is Viber's **optional, on-demand** compaction Skill (`viber` skill → `references/lifecycle.md`). It moves accumulated cold history—dormant `settled.md` rows, `state: deprecated` specs, superseded draft iterations, finished task trails, keeper artifacts—into a timestamped, manifest-first archive under `.viber/.compact/<id>/`. Works identically in `Mode: pure` and `Mode: cli`; never run as ritual ceremony.
 
 The command:
 
@@ -41,8 +36,8 @@ Two budgets exhaust, and compaction serves both:
 
 | Trigger | Who decides |
 |---|---|
-| The user asks ("free some space", `/viber compact`) | the user picks the scope |
-| The Router flags a bloated area (finished history outweighing active content) | the Router flags; `vcompact` + the user decide what moves |
+| The user asks ("free some space", `/vcompact`) | the user picks the scope |
+| Size tripwire fires (`settled.md` > ~80 rows or > 25 KB, or many `state: deprecated` specs accumulate) | Viber flags the tripwire; `vcompact` + the user decide what moves |
 
 Never: silent background compaction, scheduled compaction, or compaction of anything still active. "If
 needed" is a human call.
@@ -54,14 +49,12 @@ needed" is a human call.
 | Target | Moves | Stays |
 |---|---|---|
 | Memory sediment | `settled.md` / `learnt.md` rows long-applied and dormant | open questions, recent and operative rows, one pointer line |
-| Superseded docs | older spec/draft iterations replaced by current versions | the current version |
-| Finished task trails | subagent reports, session records of closed work | their findings, already living in memory/spec |
+| Superseded specs | `state: deprecated` specs or older draft iterations replaced by current versions | all `draft`, `verified`, and `stale` specs |
+| Finished task trails | subagent reports, closed task records | `.viber/session/HANDOFF.md` and `ACTIVE.md` |
 | Keeper artifacts | generated output worth tracing but not hot (normally purged instead) | a pointer describing what was there |
 | Anything the user marks inactive | per the user's word | everything not named |
 
-**Never compacted:** open `memory.md` questions, current specs, in-progress work, code, root-files. An
-ambiguous target is **asked, with a recommendation** — the supervision pattern (`viber` skill → `references/supervision.md` 5.3),
-never a silent judgment call.
+**Never compacted:** `.viber/session/HANDOFF.md`, `ACTIVE.md`, open `memory.md` questions, active (`draft` / `verified` / `stale`) specs, code, root-files. An ambiguous target is **asked, with a recommendation** (`viber` skill → `references/supervision.md`), never a silent judgment call.
 
 ---
 

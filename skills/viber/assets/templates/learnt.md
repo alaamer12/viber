@@ -1,6 +1,6 @@
 # Viber Memory — Learnt
 
-Facts learned about the user and the project. Each shapes how future decisions are made.
+Durable facts about the user's preferences, workflow, or hard project constraints (not spec copies).
 
 | # | Fact | Evidence / how learned | Implication | Learnt |
 |---|---|---|---|---|

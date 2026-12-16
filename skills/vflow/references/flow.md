@@ -1,11 +1,8 @@
-# Viber — `flow` Command (`vflow`)
+# Viber — `vflow` (Optional Task-Scale Workflows, Pure & CLI)
 
 ## 1. Overview
 
-`vflow` builds **flows**: task-scale lifecycles the project defines for itself — small subsets of Viber's own
-lifecycle that chain the steps for a recurring class of work. Using vflow is like building a mini-Viber: the
-same anatomy (phases in order, gates between them, Skills doing the work), scoped to one repeated journey —
-say, "what we always do when creating a new page".
+`vflow` builds **flows**: optional task-scale lifecycles under `.viber/flow/<name>/` created only after a multi-step journey has already repeated **2+ times** manually. Works identically in `Mode: pure` and `Mode: cli`; never mandatory ceremony.
 
 Each flow is a **simple folder** under the umbrella: `.viber/flow/<name>/` (e.g. `.viber/flow/create-new-page/`),
 holding three files. The command:
@@ -31,9 +28,7 @@ A flow is one named journey through existing Skills and gates. It is:
 
 - **A route, not a ruler.** It sequences work; it never overrides project policy (`AGENTS.md`, supervision,
   memory rules) — where a flow step contradicts Viber, Viber wins and the flow is corrected.
-- **Composed of existing Skills.** Steps call `grill-me`, `steering`, FULL CODE's work, `commit` — whatever
-  the project already has. A flow that invents a step nothing owns is a gap for `adapt` to close, not a
-  paragraph to write.
+- **Composed of existing Skills.** Steps call `grill-me`, `steering-perception`, `steering-topology`, `steering-tech`, Specialist Lenses (`pages`, `analysis`, `testing`), `implement`, `commit` — whatever the project already has. A flow that invents a step nothing owns is a gap for `adapt` to close, not a paragraph to write.
 - **Simple by design.** Three small files. If a flow grows machinery, it is trying to become a second Viber
   and failing at being a routine.
 
@@ -104,8 +99,7 @@ row must answer its column, or the step is not executable, just described.
 1. Work matches a flow's trigger (the user names it, or the Router suggests it — `viber` skill → `references/router.md` 5.7).
 2. The agent reads `sequence.md` and walks the rows in order: run the step through its Skill, check the
    done-gate, follow the on-fail route on a miss.
-3. Findings and decisions that surface during the run go where Viber says — `.viber/memory.md` while open,
-   `settled.md` once answered (`viber` skill → `references/memory.md`). The flow routes work; the memory files keep its record.
+3. Findings and decisions that surface during the run go where Viber says — `.viber/memory.md` while open, `settled.md` as <=2-line pointers once answered, and operational traps/next steps in `.viber/session/HANDOFF.md`.
 4. A step discovered mid-run that the sequence missed updates `sequence.md` in the same change — the
    write-back duty, applied to flows.
 

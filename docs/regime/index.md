@@ -1,12 +1,14 @@
-# Regime — how Viber governs a project
+# Regime — How Viber v2 Governs a Project
 
 | Document | Concern |
 |---|---|
-| [lifecycle.md](lifecycle.md) | lifecycle phases inside [DR][IP][PP], Skills per phase, shared/intermediate capabilities, commands, inventory |
-| [router.md](router.md) | the Router — tracking, next-step logic, suggestions, warnings, state |
-| [supervision.md](supervision.md) | the umbrella — activation, participation, rerouting rule |
-| [structure.md](structure.md) | canonical layout — root-files, code, tools/, scripts/, artifacts/, scratch/, .viber/ |
-| [memory.md](memory.md) | conversational ledger — memory.md / settled.md / learnt.md formats and discipline |
-| [display.md](display.md) | presentation modes — layout/color axes, `--no-rich`, the single rich importer, pipe/JSON byte-clean guarantees |
-| [config.md](config.md) | the settings chain — six keys, layers, the config command family, the internal plugin surface |
-| [limits.md](limits.md) | bounded fields and truthful errors — caps catalog, enforcement moments, Error-as-Truth shape |
+| [modes.md](modes.md) | `pure` (default, zero-CLI) vs. `cli` (opt-in) modes, `AGENTS.md` markers, Two-Way Door switching |
+| [spec-grammar.md](spec-grammar.md) | Unified Specialist Lens Spec Grammar, `state`/`uses`/`basis` frontmatter, Graduation Rule, `project-driven` vs. `feature-driven` (`_shared/`) |
+| [supervision.md](supervision.md) | the umbrella — activation, participation, ownership & rerouting rules |
+| [structure.md](structure.md) | canonical layout — root-files, code, `tools/`, `scripts/`, `artifacts/`, `scratch/`, `.viber/` + `.viber/session/` |
+| [memory.md](memory.md) | two-layer memory — `.viber/session/` continuity vs. thin-pointer `memory.md` / `settled.md` / `learnt.md` |
+| [lifecycle.md](lifecycle.md) | outcome-driven flexible phases inside `[DR][IP][PP]`, split steering backbone, specialist lenses |
+| [router.md](router.md) | Passive Pure Router vs. opt-in CLI Router |
+| [display.md](display.md) | presentation modes (`cli` mode) — layout/color axes, `--no-rich`, byte-clean pipes |
+| [config.md](config.md) | settings chain (`cli` mode) — keys, layers, telemetry/plugins switches |
+| [limits.md](limits.md) | bounded fields and truthful errors (`cli` mode) |

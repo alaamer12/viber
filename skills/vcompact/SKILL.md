@@ -1,42 +1,35 @@
 ---
 name: vcompact
-version: 1.0.0
-description: 'Viber compaction command: moves accumulated finished history — settled memory rows, superseded doc iterations, finished task trails, keeper artifact batches — into a manifest-first, restorable archive under .viber/.compact/<id>/, freeing active disk and attention while keeping everything reachable. Never touches active work; ambiguous targets are asked with a recommendation. Supports /vcompact restore <id> (move back, collisions asked). Not a backup, not a delete, not automatic — and not a cleaner for code.'
-when_to_use: /vcompact, "free some space", the Router flags an active Viber area grown fat with history, or a phase closes and its finished records should go cold.
+version: 2.0.0
+state: stable
+specialized: none
+description: 'Optional on-demand Viber utility: archives accumulated cold history — propagated settled.md rows, superseded doc iterations, finished task trails, keeper artifacts — into a manifest-first, restorable archive under .viber/.compact/{id}/. Works in both Pure and CLI modes. Never automatic and never mandatory ceremony; use when settled.md exceeds ~80 rows / 25 KB or a project phase closes.'
+when_to_use: /vcompact, "compact viber memory", "free some space", settled.md has grown past ~80 rows or 25 KB, or a project phase closes and cold records should be archived.
 argument-hint: "[restore <id> | the area to compact — otherwise areas are proposed]"
 ---
 
-# vcompact — make room, not losses
+# vcompact — Optional On-Demand Archive (Pure & CLI Compatible)
 
-## Compact runbook
+> **Optional utility:** Do not run `/vcompact` as ritual ceremony. Run it only when the user asks or a concrete
+> bloat tripwire fires (e.g., `.viber/settled.md` > 80 rows or > 25 KB, or many `state: deprecated` specs accumulate).
 
-1. **Propose targets** (settled rows / superseded docs / finished trails / keeper artifacts) — list them;
-   open questions, current specs, and in-progress work are never candidates.
-2. **Ambiguous → ask** with a recommendation (the supervision pattern). Record the user's call.
-3. **Create the id**: `YYYYMMDD-HHmm-<slug>` — unique, never reused.
-4. **Write the manifest first**: date · trigger · reason · every moved path with its origin · restore steps.
-5. **Move** files into `.viber/.compact/<id>/`, preserving relative layout — files move, never merge or compress.
-6. **Leave pointers**: one line in each origin memory file or a `.compacted.md` note per moved doc set;
-   add a line to `.viber/.compact/index.md`.
-7. **Binary-heavy batch** → ask: keep (commit) or purge (artifacts are disposable). Never silently grow the repo.
+## Compact Runbook
 
-## Restore runbook
+1. **Propose cold targets** (propagated `settled.md` rows, `state: deprecated` specs, finished trails, keeper
+   artifacts). Never touch `.viber/session/HANDOFF.md`, open `memory.md` rows, or `verified`/`draft` specs.
+2. **Ask on ambiguous targets** with a clear recommendation.
+3. **Create unique id:** `YYYYMMDD-HHmm-<slug>`.
+4. **Write manifest first:** date · trigger · reason · every moved path with its origin · restore steps.
+5. **Move** files into `.viber/.compact/<id>/` preserving relative layout (never merge or destroy).
+6. **Leave 1-line pointers** in the origin file and append to `.viber/.compact/index.md`.
+7. **Binary-heavy batches:** ask keep (commit) vs. purge.
 
-`/vcompact restore <id> [paths…]` — read the manifest, move files back to recorded origins, remove pointers,
-mark the index row restored. Occupied origin → ask (merge/rename/abort); never overwrite.
+## Restore Runbook
 
-## Rules digest
-
-- Move, never destroy; the manifest exists before the first file does.
-- Every compaction is restorable — otherwise it is deletion wearing a feature name.
-- User-triggered or user-approved only; no schedules, no silent runs.
+`/vcompact restore <id> [paths…]` — read manifest, restore files to recorded origins, remove pointers, mark index
+row restored. Ask before overwriting any occupied path.
 
 | Need | Read |
 |---|---|
-| Full spec (targets, manifest fields, git treatment, open items) | `references/compact.md` |
-| The pipeline diagram | `assets/diagrams/compact-flow.mmd` |
-
-## What this command is not
-
-Not a backup (git is history), not a zip (the archive stays browsable), not a judge of doc quality — it
-sorts finished from active and keeps the finished reachable.
+| Full spec (targets, manifest fields, git treatment) | `references/compact.md` |
+| Pipeline diagram | `assets/diagrams/compact-flow.mmd` |
