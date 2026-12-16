@@ -1,18 +1,18 @@
 # Viber Supervision — The Umbrella Mode (v2)
 
-Standing rules for ownership, activation, participation, and rerouting (`assets/diagrams/supervision-flow.mmd`).
+Standing rules for ownership, activation, participation, and rerouting.
 
 ## 1. Core Rule
 
 **Ownership follows the domain; the umbrella gathers only ownerless relocatable knowledge. Viber never moves root-files or code.**
 
-Works identically in `Mode: pure` (default) and `Mode: cli` (opt-in). See `modes.md` and `spec-grammar.md`.
+Applies across all Viber projects. See `spec-grammar.md` and `structure.md`.
 
 ## 2. Activation
 
 Read `AGENTS.md` at session start:
 - `## Viber` (or clear statement like `"This project uses Viber."`) → **Supervision ON**.
-- Read `Mode` (`pure` default | `cli`), `Topology` (`project-driven` default | `feature-driven`), and `Docs root` (`docs/` default | `.viber/docs/`).
+- Read `Topology` (`project-driven` default | `feature-driven`), `Docs root` (`docs/` default | `.viber/docs/`), and `Active specialist lenses`.
 - No declaration → **Supervision OFF**; write to normal skill paths. Never add or remove the declaration silently.
 
 ## 3. Participation

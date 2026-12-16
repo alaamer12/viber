@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * check_specs.mjs — Viber v2 Specialist Lens Spec Grammar validator & blast-radius inspector.
- * Pure Node.js, zero external dependencies. Works in both `pure` and `cli` modes.
+ * Pure Node.js, zero external dependencies.
  *
  * Validates:
  *   1. YAML frontmatter presence & allowed `state` values (draft | verified | stale | deprecated)

@@ -25,9 +25,7 @@ Standard project layout for disciplined vibe-engineering: **one home per file; v
 ├── memory.md          # Open / deferred questions
 ├── settled.md         # <=2-line pointer index to owning docs (never full specs)
 ├── learnt.md          # Durable project/user constraints
-├── flow/<name>/       # Optional /vflow workflows
-├── .compact/<id>/     # Optional /vcompact restorable archives
-└── .data/             # Mode: cli only (viber.json, telemetry.db, hooks.json)
+└── .archive/          # Optional cold archive for dormant rows >80 rows / 25 KB
 ```
 
 Also absorbs tool/skill dot-dirs (e.g., `.viber/.iwts/`) so project root stays clean.
@@ -39,4 +37,4 @@ Also absorbs tool/skill dot-dirs (e.g., `.viber/.iwts/`) so project root stays c
 
 ## 4. `.gitignore` Duties
 
-Ignore `artifacts/`, `scratch/`, `**/.venv/`, `.viber/.data/hooks-state.json`, and stack build outputs. Never blanket-ignore `.viber/`.
+Ignore `artifacts/`, `scratch/`, `**/.venv/`, and stack build outputs. Never blanket-ignore `.viber/`.

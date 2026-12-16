@@ -21,7 +21,7 @@ Viber v2 makes this separation explicit and non-negotiable:
 ## 2. Layer 1 — Agent Session Continuity (`.viber/session/`)
 
 ### `.viber/session/HANDOFF.md`
-The **first file** an agent reads when resuming a project in Pure mode (and alongside `viber situation` in CLI mode).
+The **first file** an agent reads when resuming a project.
 - **Hard cap:** Keep under **80–100 lines**. Overwrite and prune stale details on every handoff — git preserves history.
 - **Required sections:**
   1. `Current Focus` (1–3 lines: what is actively being built/debugged right now)
@@ -48,8 +48,8 @@ Holds answered questions **strictly as thin pointers** once propagated:
 - **The Pointer Law:** If an answer requires more than 2 lines to explain, **it belongs in an owning document**
   (`steering-*`, `analysis/`, `testing/`, `pages/`, or an ADR) — NOT in `settled.md`. Put the full specification
   in the owning doc and leave a 1-line summary + markdown link in `settled.md`.
-- **Size Tripwire:** When `settled.md` exceeds **80 rows or 25 KB**, flag it once and recommend running optional
-  `/vcompact` to archive propagated/closed rows into `.viber/.compact/<id>/`.
+- **Size Tripwire:** When `settled.md` exceeds **80 rows or 25 KB**, flag it once and archive propagated/closed
+  rows into a dated cold folder under `.viber/.archive/`.
 
 ### 3.3. `.viber/learnt.md` — Durable User & Project Constraints
 Facts learned about how the user works or hard environmental constraints that shape future decisions (e.g.,

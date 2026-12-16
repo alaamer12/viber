@@ -66,7 +66,7 @@ kind: derived                                 # e.g., for analysis lens
 | `draft` | Written/proposed; not yet verified against implemented code or tests. | Treat as provisional intent; verify before assuming code matches. |
 | `verified` | Confirmed matching current implementation/tests with evidence in `_context.md` or test run. | Authoritative source of truth. |
 | `stale` | Code or upstream `uses:` dependency changed after this spec was last verified. | **Warning:** Do not trust blindly; audit and refresh before building on it. |
-| `deprecated` | Superseded or slated for removal (must note replacement). | Do not build new dependencies on it; candidate for `/vcompact`. |
+| `deprecated` | Superseded or slated for removal (must note replacement). | Do not build new dependencies on it; candidate for archival/pruning. |
 
 #### Cross-Lens Blast-Radius Rule
 Because `uses:` accepts relative links **across lenses** (for example, `testing/risk/flow-tests.md` declaring

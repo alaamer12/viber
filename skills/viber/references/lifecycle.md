@@ -1,6 +1,6 @@
 # Project Lifecycle (Outcome-Driven Viber v2)
 
-Standing lifecycle reference for agents operating under `viber` (`assets/diagrams/lifecycle-flow.mmd`).
+Standing lifecycle reference for agents operating under `viber`.
 
 ## 1. Project Phases (`[DR]` · `[IP]` · `[PP]`)
 
@@ -22,7 +22,7 @@ The lifecycle defines **outcomes**, not a forced linear chain:
 | **Vision** | `[DR]` | Page universe, interactive prototype, calm UI bar | `pages`, `prototype`, `denoise`, `anti-slop` |
 | **Project Foundation** | `[DR]` | Repo & doc topology, contracts, thin runtime doctrine, specialist specs | `steering-topology`, `steering-tech`, `contract`, `pvc`, `states`, `styling`, `typing`, `analysis`, `testing` |
 | **Implementation** | `[IP]` | Build, test, debug, review, refactor, commit | `implement`, `test`, `dbug`, `fix`, `code-review`, `refactor`, `update`, `commit`, `gh` |
-| **Shared** | Any | Pressure-test, close open topics, record lessons, extend Viber | `grill-me`, `close-topics`, `thaw`, `mistakes`, `adapt` |
+| **Shared** | Any | Pressure-test, close open topics, record lessons, extend docs | `grill-me`, `close-topics`, `thaw`, `mistakes` |
 
 ## 3. Three-Layer Ownership & Graduation Rule
 
@@ -35,8 +35,7 @@ The lifecycle defines **outcomes**, not a forced linear chain:
 
 **Graduation Rule:** Once any Specialist Lens owns a domain, delete its detailed prose from `steering-tech` and leave **one pointer line** to the lens `index.md`.
 
-## 4. Optional Utilities & Mode Parity
+## 4. Progress Visibility
 
-- `vinit`, `vcompact`, `vflow`, `vfresh`, and `adapt` are **on-demand helpers**; never invoke them as ritual overhead.
-- In **`Mode: pure` (default)**: reflect progress in `.viber/session/HANDOFF.md` and spec frontmatter `state`. Never run `viber use` or `viber outcome`.
-- In **`Mode: cli` (opt-in)**: run `viber situation` / `viber next` / `viber use` / `viber outcome` / `viber lint` as declared in `AGENTS.md`, degrading cleanly to `pure` on CLI errors.
+- Reflect progress directly in `.viber/session/HANDOFF.md`, `<docs-root>/index.md`, and spec frontmatter `state` (`draft | verified | stale | deprecated`).
+- Audit spec consistency anytime using `scripts/check_specs.mjs` and `scripts/check_orphans.mjs`.
